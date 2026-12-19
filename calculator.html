@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Calculator - Smart Tools Studio</title>
+  <link rel="stylesheet" href="./assets/studio.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./index.html">Smart Tools Studio</a>
+      <nav class="nav">
+        <a href="./index.html">Home</a>
+        <a href="./video-downloader.html">Downloader</a>
+        <a href="./chess.html">Chess</a>
+        <a href="./tictactoe.html">Tic-Tac-Toe</a>
+        <a href="./translator.html">Translator</a>
+        <a href="./text-styler.html">Text Styler</a>
+        <a href="./calculator.html">Calculator</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="card">
+      <h2>Calculator</h2>
+      <input id="calcExpr" type="text" placeholder="e.g. (25 * 4) + 18 / 2" />
+      <button id="calcBtn" class="btn" type="button">Calculate</button>
+      <div id="calcOut" class="status">0</div>
+    </section>
+  </main>
+
+  <script src="./assets/studio.js"></script>
+  <script>
+    document.getElementById("calcBtn").onclick = () => {
+      const expr = document.getElementById("calcExpr").value.trim();
+      const out = document.getElementById("calcOut");
+      if (!/^[0-9+\-*/().%\s]+$/.test(expr)) {
+        out.className = "status err";
+        out.textContent = "Only numbers and math operators allowed.";
+        return;
+      }
+      try {
+        const val = Function(`"use strict"; return (${expr});`)();
+        out.className = "status ok";
+        out.textContent = String(val);
+      } catch {
+        out.className = "status err";
+        out.textContent = "Invalid expression.";
+      }
+    };
+  </script>
+</body>
+</html>
