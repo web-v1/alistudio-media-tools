@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Chess - Smart Tools Studio</title>
+  <link rel="stylesheet" href="./assets/studio.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./index.html">Smart Tools Studio</a>
+      <nav class="nav">
+        <a href="./index.html">Home</a>
+        <a href="./video-downloader.html">Downloader</a>
+        <a href="./chess.html">Chess</a>
+        <a href="./tictactoe.html">Tic-Tac-Toe</a>
+        <a href="./translator.html">Translator</a>
+        <a href="./text-styler.html">Text Styler</a>
+        <a href="./calculator.html">Calculator</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="card">
+      <h2>Chess</h2>
+      <p class="muted" id="turnText">Tap a piece, then tap a destination square.</p>
+      <div id="chessBoard" class="chess-board"></div>
+      <div class="row">
+        <button id="resetChess" class="btn secondary" type="button">Reset Board</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="./assets/studio.js"></script>
+  <script>
+    const START = [
+      ["♜","♞","♝","♛","♚","♝","♞","♜"],
+      ["♟","♟","♟","♟","♟","♟","♟","♟"],
+      ["","","","","","","",""],
+      ["","","","","","","",""],
+      ["","","","","","","",""],
+      ["","","","","","","",""],
+      ["♙","♙","♙","♙","♙","♙","♙","♙"],
+      ["♖","♘","♗","♕","♔","♗","♘","♖"]
+    ];
+    let board = START.map(r => [...r]);
+    let sel = null;
+    const el = document.getElementById("chessBoard");
+    const turnEl = document.getElementById("turnText");
+
+    function render() {
+      el.innerHTML = "";
+      for (let r = 0; r < 8; r++) {
+        for (let c = 0; c < 8; c++) {
+          const sq = document.createElement("div");
+          sq.className = `sq ${(r + c) % 2 === 0 ? "light" : "dark"}` + (sel && sel[0] === r && sel[1] === c ? " sel" : "");
+          sq.textContent = board[r][c];
+          sq.onclick = () => {
+            if (!sel) {
+              if (board[r][c]) { sel = [r, c]; render(); }
+            } else {
+              const [sr, sc] = sel;
+              if (!(sr === r && sc === c)) {
+                board[r][c] = board[sr][sc];
+                board[sr][sc] = "";
+                turnEl.textContent = `Moved to (${r + 1}, ${c + 1}).`;
+              }
+              sel = null;
+              render();
+            }
+          };
+          el.appendChild(sq);
+        }
+      }
+    }
+    document.getElementById("resetChess").onclick = () => {
+      board = START.map(r => [...r]);
+      sel = null;
+      turnEl.textContent = "Board reset.";
+      render();
+    };
+    render();
+  </script>
+</body>
+</html>
