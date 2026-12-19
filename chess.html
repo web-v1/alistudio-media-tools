@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#f7f3ec" />
+  <title>Online Chess — Smart Tools Studio</title>
+  <meta name="description" content="Play Chess locally, against AI, or online with friends using a room code." />
+  <link rel="canonical" href="https://smart-media-tools-beryl.vercel.app/chess.html" />
+  <link rel="stylesheet" href="./assets/studio.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap nav">
+      <a class="brand" href="./index.html"><span class="brandmark">AC</span><span>Ali Codes<small>SMART TOOLS STUDIO</small></span></a>
+      <nav class="navlinks" id="navlinks">
+        <a href="./index.html">Home</a><a href="./video-downloader.html">Downloader</a><a href="./chess.html">Chess</a><a href="./tictactoe.html">Tic-Tac-Toe</a><a href="./translator.html">Translator</a><a href="./text-styler.html">Text Styler</a><a href="./calculator.html">Calculator</a>
+      </nav>
+      <button class="menu" id="menuBtn" aria-label="Open menu">☰</button>
+    </div>
+  </header>
+
+  <main class="wrap section">
+    <div class="ad-banner">
+      <script>atOptions={'key':'37c73de177ba633479a9eac77d60f1fb','format':'iframe','height':50,'width':320,'params':{}};</script>
+      <script src="https://www.highperformanceformat.com/37c73de177ba633479a9eac77d60f1fb/invoke.js"></script>
+    </div>
+
+    <section class="card">
+      <div class="ctitle"><div class="ico">♟️</div><div><h1>Online Chess</h1><p class="muted">2 Players, AI Opponent, or Room Code Multiplayer</p></div></div>
+      <div class="controls">
+        <button class="small" id="btn2p">2 Players</button>
+        <button class="small" id="btnAi">Vs AI</button>
+        <button class="small" id="btnHost">Create Room</button>
+        <input id="roomInput" class="field" style="max-width:220px" placeholder="Room code" />
+        <button class="small" id="btnJoin">Join</button>
+      </div>
+      <div class="status" id="chessStatus">White to move</div>
+      <div class="chess-board" id="chessBoard"></div>
+    </section>
+
+    <section class="card">
+      <h2>Chess Rules &amp; FAQ</h2>
+      <p class="muted">Tap a piece, then tap a destination square. Syncs moves over PeerJS in room mode.</p>
+    </section>
+    <div class="ad-native" id="adNativeSlot"></div>
+  </main>
+
+  <footer class="footer"><div class="wrap"><div class="bottom"><span>© Ali Codes</span><a href="./privacy.html">Privacy</a></div></div></footer>
+  <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+  <script src="./assets/studio.js"></script>
+  <script>
+    const START=[["♜","♞","♝","♛","♚","♝","♞","♜"],["♟","♟","♟","♟","♟","♟","♟","♟"],["","","","","","","",""],["","","","","","","",""],["","","","","","","",""],["","","","","","","",""],["♙","♙","♙","♙","♙","♙","♙","♙"],["♖","♘","♗","♕","♔","♗","♘","♖"]];
+    const isWhite=p=>"♙♖♘♗♕♔".includes(p), isBlack=p=>"♟♜♞♝♛♚".includes(p);
+    let b=START.map(r=>[...r]), turn="w", sel=null, vsAi=false, peer=null, conn=null, mySide=null;
+    const boardEl=document.getElementById("chessBoard"), statusEl=document.getElementById("chessStatus");
+    function render(){
+      boardEl.innerHTML="";
+      for(let r=0;r<8;r++)for(let c=0;c<8;c++){
+        const btn=document.createElement("button");
+        btn.className="sq "+((r+c)%2===0?"light":"dark")+(sel&&sel[0]===r&&sel[1]===c?" sel":"");
+        btn.textContent=b[r][c];
+        btn.onclick=()=>onSq(r,c);
+        boardEl.appendChild(btn);
+      }
+      statusEl.textContent=(turn==="w"?"White":"Black")+" to move"+(mySide?" (You: "+(mySide==="w"?"White":"Black")+")":"");
+    }
+    function doMove(r1,c1,r2,c2,remote=false){
+      const p=b[r1][c1]; if(!p)return;
+      b[r2][c2]=p; b[r1][c1]=""; turn=turn==="w"?"b":"w"; sel=null; render();
+      if(!remote&&conn?.open)conn.send({type:"move",r1,c1,r2,c2});
+      if(!remote&&vsAi&&turn==="b")setTimeout(aiMove,300);
+    }
+    function aiMove(){
+      const moves=[];
+      for(let r=0;r<8;r++)for(let c=0;c<8;c++)if(isBlack(b[r][c])){
+        for(let nr=Math.max(0,r-1);nr<=Math.min(7,r+1);nr++)for(let nc=Math.max(0,c-1);nc<=Math.min(7,c+1);nc++)
+          if((nr!==r||nc!==c)&&!isBlack(b[nr][nc]))moves.push([r,c,nr,nc]);
+      }
+      if(moves.length){const m=moves[Math.floor(Math.random()*moves.length)];doMove(...m,true)}
+    }
+    function onSq(r,c){
+      if(mySide&&turn!==mySide)return;
+      const p=b[r][c];
+      if(sel){
+        if(sel[0]===r&&sel[1]===c){sel=null;render();return}
+        const ok=(turn==="w"&&isWhite(b[sel[0]][sel[1]]))||(turn==="b"&&isBlack(b[sel[0]][sel[1]]));
+        if(ok&&!((turn==="w"&&isWhite(p))||(turn==="b"&&isBlack(p)))){doMove(sel[0],sel[1],r,c);return}
+      }
+      if((turn==="w"&&isWhite(p))||(turn==="b"&&isBlack(p))){sel=[r,c];render()}
+    }
+    function reset(ai=false){b=START.map(r=>[...r]);turn="w";sel=null;vsAi=ai;mySide=null;render()}
+    document.getElementById("btn2p").onclick=()=>reset(false);
+    document.getElementById("btnAi").onclick=()=>reset(true);
+    function bindConn(c,side){conn=c;mySide=side;reset(false);mySide=side;c.on("data",d=>{if(d?.type==="move")doMove(d.r1,d.c1,d.r2,d.c2,true)});render()}
+    document.getElementById("btnHost").onclick=()=>{if(!window.Peer)return;peer=new Peer();peer.on("open",id=>{statusEl.textContent="Room code: "+id;peer.on("connection",c=>bindConn(c,"w"))})};
+    document.getElementById("btnJoin").onclick=()=>{const id=document.getElementById("roomInput").value.trim();if(!id||!window.Peer)return;peer=new Peer();peer.on("open",()=>bindConn(peer.connect(id,{reliable:true}),"b"))};
+    render();
+  </script>
+</body>
+</html>
