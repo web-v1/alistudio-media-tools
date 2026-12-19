@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#f7f3ec" />
+  <title>Video Downloader — Smart Tools Studio</title>
+  <meta name="description" content="Download YouTube videos, Shorts, and Facebook Reels/videos quickly with Smart Tools Studio." />
+  <link rel="canonical" href="https://smart-media-tools-beryl.vercel.app/video-downloader.html" />
+  <link rel="stylesheet" href="./assets/studio.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap nav">
+      <a class="brand" href="./index.html"><span class="brandmark">AC</span><span>Ali Codes<small>SMART TOOLS STUDIO</small></span></a>
+      <nav class="navlinks" id="navlinks">
+        <a href="./index.html">Home</a><a href="./video-downloader.html">Downloader</a><a href="./chess.html">Chess</a><a href="./tictactoe.html">Tic-Tac-Toe</a><a href="./translator.html">Translator</a><a href="./text-styler.html">Text Styler</a><a href="./calculator.html">Calculator</a>
+      </nav>
+      <button class="menu" id="menuBtn" aria-label="Open menu">☰</button>
+    </div>
+  </header>
+
+  <main class="wrap section">
+    <div class="ad-banner">
+      <script>atOptions={'key':'37c73de177ba633479a9eac77d60f1fb','format':'iframe','height':50,'width':320,'params':{}};</script>
+      <script src="https://www.highperformanceformat.com/37c73de177ba633479a9eac77d60f1fb/invoke.js"></script>
+    </div>
+
+    <section class="card">
+      <div class="ctitle"><div class="ico">🎬</div><div><h1>YouTube &amp; Facebook Video Downloader</h1><p class="muted">Paste any public video, Shorts, or Reel link</p></div></div>
+      <div class="row">
+        <input id="urlInput" class="field" type="url" placeholder="https://youtu.be/... or https://www.facebook.com/share/v/..." />
+        <button id="extractBtn" class="btn primary" type="button">Extract →</button>
+      </div>
+      <div id="status" class="status">Ready.</div>
+      <div id="result" class="output" style="display:none"></div>
+    </section>
+
+    <section class="card">
+      <h2>About This Tool &amp; FAQ</h2>
+      <p class="muted">Connects to the Smart Tools Studio extraction API to return video and audio stream links where available.</p>
+      <details class="faq" open><summary>Which links work best?</summary><p class="muted">Public YouTube videos, Shorts, and public Facebook Reels/videos.</p></details>
+    </section>
+    <div class="ad-native" id="adNativeSlot"></div>
+  </main>
+
+  <footer class="footer"><div class="wrap"><div class="bottom"><span>© Ali Codes</span><a href="./privacy.html">Privacy</a></div></div></footer>
+  <script src="./assets/studio.js"></script>
+  <script>
+    const API_URL = "https://khanali.pythonanywhere.com/api/extract";
+    const urlInput = document.getElementById("urlInput"), extractBtn = document.getElementById("extractBtn"), statusEl = document.getElementById("status"), resultEl = document.getElementById("result");
+    extractBtn.addEventListener("click", async () => {
+      const url = urlInput.value.trim();
+      if (!url) { statusEl.className = "status err"; statusEl.textContent = "Please enter a valid video URL."; return; }
+      statusEl.className = "status"; statusEl.textContent = "Extracting..."; resultEl.style.display = "none";
+      try {
+        const res = await fetch(API_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ url }) });
+        const data = await res.json();
+        if (!res.ok || data.error) throw new Error(data.error || `HTTP ${res.status}`);
+        statusEl.className = "status ok"; statusEl.textContent = data.title || "Video ready";
+        const links = [];
+        if (data.full_video_url) links.push(`<a class="btn primary" href="${data.full_video_url}" target="_blank" rel="noopener">Download Video</a>`);
+        if (data.audio_url) links.push(`<a class="btn secondary" href="${data.audio_url}" target="_blank" rel="noopener">Download Audio</a>`);
+        links.push(`<a class="btn offer" data-smartlink href="https://araplhn.org/4/3f49bde02a765adc852a55b669fb7992" target="_blank" rel="noopener">Sponsor Link</a>`);
+        resultEl.innerHTML = `${data.thumbnail ? `<img src="${data.thumbnail}" alt="Thumbnail" style="max-width:340px;border-radius:14px;display:block;margin-bottom:12px" />` : ""}<div class="controls">${links.join("")}</div>`;
+        resultEl.style.display = "block";
+      } catch (err) {
+        statusEl.className = "status err"; statusEl.textContent = "Error: " + err.message;
+      }
+    });
+  </script>
+</body>
+</html>
