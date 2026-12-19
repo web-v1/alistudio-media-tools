@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#f7f3ec" />
+  <title>Online Tic-Tac-Toe — Smart Tools Studio</title>
+  <meta name="description" content="Play Tic-Tac-Toe locally (2 players), against AI, or online with a friend using a room code." />
+  <link rel="canonical" href="https://smart-media-tools-beryl.vercel.app/tictactoe.html" />
+  <link rel="stylesheet" href="./assets/studio.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap nav">
+      <a class="brand" href="./index.html"><span class="brandmark">AC</span><span>Ali Codes<small>SMART TOOLS STUDIO</small></span></a>
+      <nav class="navlinks" id="navlinks">
+        <a href="./index.html">Home</a><a href="./video-downloader.html">Downloader</a><a href="./chess.html">Chess</a><a href="./tictactoe.html">Tic-Tac-Toe</a><a href="./translator.html">Translator</a><a href="./text-styler.html">Text Styler</a><a href="./calculator.html">Calculator</a>
+      </nav>
+      <button class="menu" id="menuBtn" aria-label="Open menu">☰</button>
+    </div>
+  </header>
+
+  <main class="wrap section">
+    <div class="ad-banner">
+      <script>atOptions={'key':'37c73de177ba633479a9eac77d60f1fb','format':'iframe','height':50,'width':320,'params':{}};</script>
+      <script src="https://www.highperformanceformat.com/37c73de177ba633479a9eac77d60f1fb/invoke.js"></script>
+    </div>
+
+    <section class="card">
+      <div class="ctitle"><div class="ico">⭕</div><div><h1>Online Tic-Tac-Toe</h1><p class="muted">2 Real Players, AI Mode, or Room Code Multiplayer</p></div></div>
+      <div class="tic">
+        <div>
+          <div class="gameinfo" id="gameStatus">Your turn — X</div>
+          <div class="board" id="board">
+            <button class="cell" data-i="0"></button><button class="cell" data-i="1"></button><button class="cell" data-i="2"></button>
+            <button class="cell" data-i="3"></button><button class="cell" data-i="4"></button><button class="cell" data-i="5"></button>
+            <button class="cell" data-i="6"></button><button class="cell" data-i="7"></button><button class="cell" data-i="8"></button>
+          </div>
+          <div class="controls" style="justify-content:center">
+            <button class="small" id="resetGame">2 Players (Local)</button>
+            <button class="small" id="aiGame">Vs AI</button>
+          </div>
+        </div>
+        <div>
+          <b>Play with a friend (Room Code)</b>
+          <div class="controls"><button class="btn primary" id="createRoom">Create Room</button></div>
+          <div class="output" id="roomCode">Room code appears here.</div>
+          <div class="row"><input id="joinCode" class="field" placeholder="Enter friend's room code" /><button class="small" id="joinRoom">Join</button></div>
+          <div class="status" id="onlineStatus">Local 2-player mode.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>How to Play &amp; FAQ</h2>
+      <p class="muted">Get three marks in a row horizontally, vertically, or diagonally. Share your PeerJS room code to play live with a friend.</p>
+    </section>
+    <div class="ad-native" id="adNativeSlot"></div>
+  </main>
+
+  <footer class="footer"><div class="wrap"><div class="bottom"><span>© Ali Codes</span><a href="./privacy.html">Privacy</a></div></div></footer>
+  <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+  <script src="./assets/studio.js"></script>
+  <script>
+    const $=id=>document.getElementById(id);
+    let board=Array(9).fill(''),turn='X',done=false,mode='local',myMark='X',peer=null,conn=null,againstAI=false;
+    const wins=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+    const winner=()=>{for(const w of wins)if(board[w[0]]&&board[w[0]]===board[w[1]]&&board[w[1]]===board[w[2]])return board[w[0]];return board.every(Boolean)?'draw':null};
+    function paint(){document.querySelectorAll('.cell').forEach((b,i)=>{b.textContent=board[i];b.className='cell '+(board[i]==='X'?'x':'');b.disabled=done||!!board[i]||(mode==='online'&&turn!==myMark)});const r=winner();if(r){done=true;$('gameStatus').textContent=r==='draw'?'Draw!':r+' wins!'}else $('gameStatus').textContent=mode==='online'?(turn===myMark?'Your turn — '+turn:'Waiting for friend…'):'Turn — '+turn}
+    function reset(){board=Array(9).fill('');turn='X';done=false;paint()}
+    function move(i){if(done||board[i]||(mode==='online'&&turn!==myMark))return;const m=turn;board[i]=m;turn=m==='X'?'O':'X';paint();if(mode==='online'&&conn?.open)conn.send({type:'move',i,mark:m});if(againstAI&&m==='X'&&!done)setTimeout(aiMove,320)}
+    function aiMove(){if(done)return;const empty=board.map((v,i)=>v?null:i).filter(v=>v!==null);let choice;for(const m of ['O','X'])for(const i of empty){board[i]=m;if(winner()===m){choice=i;board[i]='';break}board[i]=''}if(choice===undefined&&board[4]==='')choice=4;if(choice===undefined)choice=empty[Math.floor(Math.random()*empty.length)];board[choice]='O';turn='X';paint()}
+    document.querySelectorAll('.cell').forEach(b=>b.onclick=()=>move(+b.dataset.i));
+    function closePeer(){if(conn){try{conn.close()}catch(_){}conn=null}if(peer){try{peer.destroy()}catch(_){}peer=null}}
+    $('resetGame').onclick=()=>{closePeer();mode='local';againstAI=false;reset();$('onlineStatus').textContent='Local 2-player mode.'};
+    $('aiGame').onclick=()=>{closePeer();mode='local';againstAI=true;reset();$('onlineStatus').textContent='Playing vs AI (You = X).'};
+    function connect(c,role){conn=c;mode='online';againstAI=false;myMark=role==='host'?'X':'O';c.on('open',()=>{$('onlineStatus').textContent='Connected! You are '+myMark;reset()});c.on('data',d=>{if(d?.type==='move'&&!board[d.i]&&!done){board[d.i]=d.mark;turn=d.mark==='X'?'O':'X';paint()}})}
+    $('createRoom').onclick=()=>{if(!window.Peer)return;closePeer();peer=new Peer();peer.on('open',id=>{$('roomCode').textContent='Code: '+id;$('onlineStatus').textContent='Waiting for friend…';peer.on('connection',c=>connect(c,'host'))})};
+    $('joinRoom').onclick=()=>{const id=$('joinCode').value.trim();if(!id||!window.Peer)return;closePeer();peer=new Peer();peer.on('open',()=>connect(peer.connect(id,{reliable:true}),'guest'))};
+    paint();
+  </script>
+</body>
+</html>
