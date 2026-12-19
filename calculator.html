@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#f7f3ec" />
+  <title>Smart Calculator — Smart Tools Studio</title>
+  <meta name="description" content="Fast online calculator supporting brackets, decimals, percentages, and keyboard input." />
+  <link rel="canonical" href="https://smart-media-tools-beryl.vercel.app/calculator.html" />
+  <link rel="stylesheet" href="./assets/studio.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap nav">
+      <a class="brand" href="./index.html"><span class="brandmark">AC</span><span>Ali Codes<small>SMART TOOLS STUDIO</small></span></a>
+      <nav class="navlinks" id="navlinks">
+        <a href="./index.html">Home</a><a href="./video-downloader.html">Downloader</a><a href="./chess.html">Chess</a><a href="./tictactoe.html">Tic-Tac-Toe</a><a href="./translator.html">Translator</a><a href="./text-styler.html">Text Styler</a><a href="./calculator.html">Calculator</a>
+      </nav>
+      <button class="menu" id="menuBtn" aria-label="Open menu">☰</button>
+    </div>
+  </header>
+
+  <main class="wrap section">
+    <div class="ad-banner">
+      <script>atOptions={'key':'37c73de177ba633479a9eac77d60f1fb','format':'iframe','height':50,'width':320,'params':{}};</script>
+      <script src="https://www.highperformanceformat.com/37c73de177ba633479a9eac77d60f1fb/invoke.js"></script>
+    </div>
+
+    <section class="card calc-wrap">
+      <div class="ctitle"><div class="ico">➗</div><div><h1>Smart Calculator</h1><p class="muted">Safe parser with brackets &amp; decimals</p></div></div>
+      <input id="calcDisplay" class="field display" value="0" inputmode="decimal" />
+      <div class="keys" id="calcKeys">
+        <button class="key op" data-v="AC">AC</button><button class="key op" data-v="(">(</button><button class="key op" data-v=")">)</button><button class="key op" data-v="÷">÷</button>
+        <button class="key" data-v="7">7</button><button class="key" data-v="8">8</button><button class="key" data-v="9">9</button><button class="key op" data-v="×">×</button>
+        <button class="key" data-v="4">4</button><button class="key" data-v="5">5</button><button class="key" data-v="6">6</button><button class="key op" data-v="-">−</button>
+        <button class="key" data-v="1">1</button><button class="key" data-v="2">2</button><button class="key" data-v="3">3</button><button class="key op" data-v="+">+</button>
+        <button class="key" data-v="0">0</button><button class="key" data-v=".">.</button><button class="key op" data-v="⌫">⌫</button><button class="key eq" data-v="=">=</button>
+      </div>
+      <div class="status" id="calcStatus"></div>
+    </section>
+    <div class="ad-native" id="adNativeSlot"></div>
+  </main>
+
+  <footer class="footer"><div class="wrap"><div class="bottom"><span>© Ali Codes</span><a href="./privacy.html">Privacy</a></div></div></footer>
+  <script src="./assets/studio.js"></script>
+  <script>
+    function calc(expr){const s=expr.replace(/[×]/g,'*').replace(/[÷]/g,'/').replace(/[−]/g,'-').replace(/\s+/g,'');const t=s.match(/\d+(?:\.\d+)?|[()+\-*/%]/g)||[];if(t.join('')!==s||!t.length)throw Error('Invalid');let i=0;function atom(){if(t[i]==='-'){i++;return-atom()}if(t[i]==='+'){i++;return atom()}if(t[i]==='('){i++;const v=add();if(t[i++]!==')')throw Error('Bracket');return v}return Number(t[i++])}function mul(){let v=atom();while(['*','/','%'].includes(t[i])){const op=t[i++],r=atom();v=op==='*'?v*r:op==='/'?v/r:v%r}return v}function add(){let v=mul();while(t[i]==='+'||t[i]==='-'){const op=t[i++],r=mul();v=op==='+'?v+r:v-r}return v}return Number(add().toPrecision(12))}
+    const d=document.getElementById('calcDisplay'),st=document.getElementById('calcStatus');
+    document.getElementById('calcKeys').onclick=e=>{const b=e.target.closest('button[data-v]');if(!b)return;const v=b.dataset.v;st.textContent='';if(v==='AC')d.value='0';else if(v==='⌫')d.value=d.value.length>1?d.value.slice(0,-1):'0';else if(v==='='){try{d.value=calc(d.value)}catch(er){st.textContent=er.message}}else d.value=d.value==='0'&&/[0-9.]/.test(v)?v:d.value+v};
+  </script>
+</body>
+</html>
