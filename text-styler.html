@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#f7f3ec" />
+  <title>Text Style Studio — Smart Tools Studio</title>
+  <meta name="description" content="Convert text into Bold, Italic, Script, Fraktur, Monospace, Double-struck, Circled, Strikethrough, and more." />
+  <link rel="canonical" href="https://smart-media-tools-beryl.vercel.app/text-styler.html" />
+  <link rel="stylesheet" href="./assets/studio.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap nav">
+      <a class="brand" href="./index.html"><span class="brandmark">AC</span><span>Ali Codes<small>SMART TOOLS STUDIO</small></span></a>
+      <nav class="navlinks" id="navlinks">
+        <a href="./index.html">Home</a><a href="./video-downloader.html">Downloader</a><a href="./chess.html">Chess</a><a href="./tictactoe.html">Tic-Tac-Toe</a><a href="./translator.html">Translator</a><a href="./text-styler.html">Text Styler</a><a href="./calculator.html">Calculator</a>
+      </nav>
+      <button class="menu" id="menuBtn" aria-label="Open menu">☰</button>
+    </div>
+  </header>
+
+  <main class="wrap section">
+    <div class="ad-banner">
+      <script>atOptions={'key':'37c73de177ba633479a9eac77d60f1fb','format':'iframe','height':50,'width':320,'params':{}};</script>
+      <script src="https://www.highperformanceformat.com/37c73de177ba633479a9eac77d60f1fb/invoke.js"></script>
+    </div>
+
+    <section class="card">
+      <div class="ctitle"><div class="ico">✍️</div><div><h1>Text Style Studio</h1><p class="muted">14+ copy-ready Unicode font styles</p></div></div>
+      <textarea id="inp" class="field" placeholder="Type your text..."></textarea>
+      <div class="controls">
+        <select id="kind" class="field" style="max-width:260px">
+          <option value="bold">Bold Sans</option><option value="italic">Italic Sans</option><option value="bolditalic">Bold Italic Sans</option>
+          <option value="script">Script</option><option value="fraktur">Fraktur</option><option value="mono">Monospace</option>
+          <option value="double">Double-struck</option><option value="circled">Circled</option><option value="squared">Squared</option>
+          <option value="strike">Strikethrough</option><option value="underline">Underline</option><option value="upper">UPPERCASE</option>
+          <option value="lower">lowercase</option><option value="reverse">Reverse</option>
+        </select>
+        <button class="btn primary" id="gen">Generate</button>
+        <button class="small" id="cp">Copy</button>
+      </div>
+      <div class="output" id="out">Styled text appears here.</div>
+    </section>
+    <div class="ad-native" id="adNativeSlot"></div>
+  </main>
+
+  <footer class="footer"><div class="wrap"><div class="bottom"><span>© Ali Codes</span><a href="./privacy.html">Privacy</a></div></div></footer>
+  <script src="./assets/studio.js"></script>
+  <script>
+    const MAP={bold:[0x1D5D4,0x1D5EE],italic:[0x1D608,0x1D622],bolditalic:[0x1D63C,0x1D656],script:[0x1D49C,0x1D4B6],fraktur:[0x1D504,0x1D51E],mono:[0x1D670,0x1D68A],double:[0x1D538,0x1D552]};
+    function transform(s,k){
+      if(k==='upper')return s.toUpperCase();
+      if(k==='lower')return s.toLowerCase();
+      if(k==='reverse')return [...s].reverse().join('');
+      if(k==='strike')return [...s].map(c=>c+'\u0336').join('');
+      if(k==='underline')return [...s].map(c=>c+'\u0332').join('');
+      if(k==='circled')return [...s].map(ch=>{const c=ch.codePointAt(0);return c>=65&&c<=90?String.fromCodePoint(0x24B6+c-65):c>=97&&c<=122?String.fromCodePoint(0x24D0+c-97):ch}).join('');
+      if(k==='squared')return [...s].map(ch=>{const c=ch.toUpperCase().codePointAt(0);return c>=65&&c<=90?String.fromCodePoint(0x1F130+c-65):ch}).join('');
+      const m=MAP[k]; if(!m)return s;
+      return [...s].map(ch=>{const c=ch.codePointAt(0);if(c>=65&&c<=90)return String.fromCodePoint(m[0]+c-65);if(c>=97&&c<=122)return String.fromCodePoint(m[1]+c-97);return ch}).join('');
+    }
+    document.getElementById('gen').onclick=()=>document.getElementById('out').textContent=transform(document.getElementById('inp').value,document.getElementById('kind').value);
+    document.getElementById('cp').onclick=()=>navigator.clipboard?.writeText(document.getElementById('out').textContent);
+  </script>
+</body>
+</html>
