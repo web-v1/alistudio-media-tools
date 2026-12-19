@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#f7f3ec" />
+  <title>Language Translator — Smart Tools Studio</title>
+  <meta name="description" content="Translate text between English, Nepali, Hindi, Spanish, French, Arabic, Chinese, Japanese, Korean, and more." />
+  <link rel="canonical" href="https://smart-media-tools-beryl.vercel.app/translator.html" />
+  <link rel="stylesheet" href="./assets/studio.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap nav">
+      <a class="brand" href="./index.html"><span class="brandmark">AC</span><span>Ali Codes<small>SMART TOOLS STUDIO</small></span></a>
+      <nav class="navlinks" id="navlinks">
+        <a href="./index.html">Home</a><a href="./video-downloader.html">Downloader</a><a href="./chess.html">Chess</a><a href="./tictactoe.html">Tic-Tac-Toe</a><a href="./translator.html">Translator</a><a href="./text-styler.html">Text Styler</a><a href="./calculator.html">Calculator</a>
+      </nav>
+      <button class="menu" id="menuBtn" aria-label="Open menu">☰</button>
+    </div>
+  </header>
+
+  <main class="wrap section">
+    <div class="ad-banner">
+      <script>atOptions={'key':'37c73de177ba633479a9eac77d60f1fb','format':'iframe','height':50,'width':320,'params':{}};</script>
+      <script src="https://www.highperformanceformat.com/37c73de177ba633479a9eac77d60f1fb/invoke.js"></script>
+    </div>
+
+    <section class="card">
+      <div class="ctitle"><div class="ico">🌐</div><div><h1>Language Translator</h1><p class="muted">Translate between many global &amp; regional languages</p></div></div>
+      <textarea id="src" class="field" placeholder="Type or paste text..."></textarea>
+      <div class="row">
+        <select id="from" class="field"><option value="auto">Auto (English default)</option><option value="en">English</option><option value="ne">Nepali</option><option value="hi">Hindi</option><option value="es">Spanish</option><option value="fr">French</option><option value="de">German</option><option value="ar">Arabic</option><option value="zh">Chinese</option><option value="ja">Japanese</option><option value="ko">Korean</option><option value="ru">Russian</option><option value="bn">Bengali</option><option value="ur">Urdu</option><option value="tr">Turkish</option></select>
+        <button class="small" id="swap">⇄</button>
+        <select id="to" class="field"><option value="ne">Nepali</option><option value="en">English</option><option value="hi">Hindi</option><option value="es">Spanish</option><option value="fr">French</option><option value="de">German</option><option value="ar">Arabic</option><option value="zh">Chinese</option><option value="ja">Japanese</option><option value="ko">Korean</option><option value="ru">Russian</option><option value="bn">Bengali</option><option value="ur">Urdu</option><option value="tr">Turkish</option></select>
+      </div>
+      <div class="controls"><button class="btn primary" id="go">Translate →</button><button class="small" id="copy">Copy</button></div>
+      <div class="output" id="out">Translation appears here.</div>
+      <div class="status" id="st"></div>
+    </section>
+    <div class="ad-native" id="adNativeSlot"></div>
+  </main>
+
+  <footer class="footer"><div class="wrap"><div class="bottom"><span>© Ali Codes</span><a href="./privacy.html">Privacy</a></div></div></footer>
+  <script src="./assets/studio.js"></script>
+  <script>
+    const $=id=>document.getElementById(id);
+    $('swap').onclick=()=>{if($('from').value==='auto')return;const t=$('from').value;$('from').value=$('to').value;$('to').value=t};
+    $('go').onclick=async()=>{const q=$('src').value.trim();if(!q)return;$('st').textContent='Translating…';const f=$('from').value==='auto'?'en':$('from').value;const r=await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(q)}&langpair=${f}|${$('to').value}`);const d=await r.json();$('out').textContent=d.responseData?.translatedText||'No output';$('st').textContent='Done.'};
+    $('copy').onclick=()=>navigator.clipboard?.writeText($('out').textContent);
+  </script>
+</body>
+</html>
