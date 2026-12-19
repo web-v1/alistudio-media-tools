@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tic-Tac-Toe - Smart Tools Studio</title>
+  <link rel="stylesheet" href="./assets/studio.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./index.html">Smart Tools Studio</a>
+      <nav class="nav">
+        <a href="./index.html">Home</a>
+        <a href="./video-downloader.html">Downloader</a>
+        <a href="./chess.html">Chess</a>
+        <a href="./tictactoe.html">Tic-Tac-Toe</a>
+        <a href="./translator.html">Translator</a>
+        <a href="./text-styler.html">Text Styler</a>
+        <a href="./calculator.html">Calculator</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="card">
+      <h2>Tic-Tac-Toe</h2>
+      <p id="tttStatus" class="muted">Turn: X</p>
+      <div id="tttBoard" class="board"></div>
+      <button id="tttReset" class="btn secondary" type="button">Restart</button>
+    </section>
+  </main>
+
+  <script src="./assets/studio.js"></script>
+  <script>
+    const WINS = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+    let cells = Array(9).fill("");
+    let turn = "X";
+    let over = false;
+    const boardEl = document.getElementById("tttBoard");
+    const statusEl = document.getElementById("tttStatus");
+
+    function checkWin() {
+      for (const [a,b,c] of WINS) {
+        if (cells[a] && cells[a] === cells[b] && cells[a] === cells[c]) return cells[a];
+      }
+      return cells.every(Boolean) ? "Draw" : null;
+    }
+
+    function draw() {
+      boardEl.innerHTML = "";
+      cells.forEach((val, i) => {
+        const btn = document.createElement("button");
+        btn.className = "cell";
+        btn.textContent = val;
+        btn.onclick = () => {
+          if (over || val) return;
+          cells[i] = turn;
+          const res = checkWin();
+          if (res) {
+            over = true;
+            statusEl.textContent = res === "Draw" ? "Game Draw!" : `Winner: ${res}`;
+          } else {
+            turn = turn === "X" ? "O" : "X";
+            statusEl.textContent = `Turn: ${turn}`;
+          }
+          draw();
+        };
+        boardEl.appendChild(btn);
+      });
+    }
+    document.getElementById("tttReset").onclick = () => {
+      cells = Array(9).fill("");
+      turn = "X";
+      over = false;
+      statusEl.textContent = "Turn: X";
+      draw();
+    };
+    draw();
+  </script>
+</body>
+</html>
