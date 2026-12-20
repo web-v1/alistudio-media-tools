@@ -2,39 +2,36 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <!-- Paste inside <head> -->
-<link rel="canonical" href="https://smart-media-tools-beryl.vercel.app/video-downloader.html" />
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "How do I download YouTube Shorts and Facebook Reels?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Paste the public YouTube Shorts or Facebook Reels URL into the box above, click Extract, and choose the available MP4 video or audio link."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Which formats are supported?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Available video streams are returned as MP4 links and audio streams where supported by the source."
-      }
-    }
-  ]
-}
-</script>
-
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <meta name="theme-color" content="#f7f3ec" />
   <title>Video Downloader — Smart Tools Studio</title>
   <meta name="description" content="Download YouTube videos, Shorts, and Facebook Reels/videos quickly with Smart Tools Studio." />
   <link rel="canonical" href="https://smart-media-tools-beryl.vercel.app/video-downloader.html" />
   <link rel="stylesheet" href="./assets/studio.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How do I download YouTube Shorts and Facebook Reels?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Paste the public YouTube Shorts or Facebook Reels URL into the box above, click Extract, and choose the available MP4 video or audio link."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Which formats are supported?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Available video streams are returned as MP4 links and audio streams where supported by the source."
+        }
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
   <header class="topbar">
@@ -63,10 +60,19 @@
       <div id="result" class="output" style="display:none"></div>
     </section>
 
-    <section class="card">
-      <h2>About This Tool &amp; FAQ</h2>
-      <p class="muted">Connects to the Smart Tools Studio extraction API to return video and audio stream links where available.</p>
-      <details class="faq" open><summary>Which links work best?</summary><p class="muted">Public YouTube videos, Shorts, and public Facebook Reels/videos.</p></details>
+    <section class="card seo-guide">
+      <h2>YouTube Shorts &amp; Facebook Reels Download Guide</h2>
+      <p class="muted">
+        Connects to the Smart Tools Studio extraction API to return video and audio stream links where available.
+      </p>
+      <details class="faq" open>
+        <summary>How do I download YouTube Shorts and Facebook Reels?</summary>
+        <p class="muted">Paste the public YouTube Shorts or Facebook Reels URL into the box above, click Extract, and choose the available MP4 video or audio link.</p>
+      </details>
+      <details class="faq">
+        <summary>Which formats are supported?</summary>
+        <p class="muted">Available video streams are returned as MP4 links and audio streams where supported by the source.</p>
+      </details>
     </section>
     <div class="ad-native" id="adNativeSlot"></div>
   </main>
@@ -76,6 +82,16 @@
   <script>
     const API_URL = "https://khanali.pythonanywhere.com/api/extract";
     const urlInput = document.getElementById("urlInput"), extractBtn = document.getElementById("extractBtn"), statusEl = document.getElementById("status"), resultEl = document.getElementById("result");
+
+    function isSafeHttpUrl(u) {
+      try {
+        const parsed = new URL(u);
+        return parsed.protocol === "https:" || parsed.protocol === "http:";
+      } catch (_) {
+        return false;
+      }
+    }
+
     extractBtn.addEventListener("click", async () => {
       const url = urlInput.value.trim();
       if (!url) { statusEl.className = "status err"; statusEl.textContent = "Please enter a valid video URL."; return; }
@@ -85,11 +101,35 @@
         const data = await res.json();
         if (!res.ok || data.error) throw new Error(data.error || `HTTP ${res.status}`);
         statusEl.className = "status ok"; statusEl.textContent = data.title || "Video ready";
-        const links = [];
-        if (data.full_video_url) links.push(`<a class="btn primary" href="${data.full_video_url}" target="_blank" rel="noopener">Download Video</a>`);
-        if (data.audio_url) links.push(`<a class="btn secondary" href="${data.audio_url}" target="_blank" rel="noopener">Download Audio</a>`);
-        links.push(`<a class="btn offer" data-smartlink href="https://araplhn.org/4/3f49bde02a765adc852a55b669fb7992" target="_blank" rel="noopener">Sponsor Link</a>`);
-        resultEl.innerHTML = `${data.thumbnail ? `<img src="${data.thumbnail}" alt="Thumbnail" style="max-width:340px;border-radius:14px;display:block;margin-bottom:12px" />` : ""}<div class="controls">${links.join("")}</div>`;
+
+        resultEl.innerHTML = "";
+        if (data.thumbnail && isSafeHttpUrl(data.thumbnail)) {
+          const img = document.createElement("img");
+          img.src = data.thumbnail;
+          img.alt = "Thumbnail";
+          img.style.cssText = "max-width:340px;border-radius:14px;display:block;margin-bottom:12px";
+          resultEl.appendChild(img);
+        }
+
+        const controls = document.createElement("div");
+        controls.className = "controls";
+
+        const addBtn = (label, href, cls) => {
+          if (!href || !isSafeHttpUrl(href)) return;
+          const a = document.createElement("a");
+          a.className = `btn ${cls}`;
+          a.href = href;
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+          a.textContent = label;
+          controls.appendChild(a);
+        };
+
+        addBtn("Download Video", data.full_video_url, "primary");
+        addBtn("Download Audio", data.audio_url, "secondary");
+        addBtn("Sponsor Link", "https://araplhn.org/4/3f49bde02a765adc852a55b669fb7992", "offer");
+
+        resultEl.appendChild(controls);
         resultEl.style.display = "block";
       } catch (err) {
         statusEl.className = "status err"; statusEl.textContent = "Error: " + err.message;
