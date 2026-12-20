@@ -6,32 +6,73 @@
   <meta name="theme-color" content="#f7f3ec" />
   <title>Video Downloader — Smart Tools Studio</title>
   <meta name="description" content="Download YouTube videos, Shorts, and Facebook Reels/videos quickly with Smart Tools Studio." />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <link rel="canonical" href="https://smart-media-tools-beryl.vercel.app/video-downloader.html" />
-  <link rel="stylesheet" href="./assets/studio.css" />
+  <meta property="og:title" content="Video Downloader — Smart Tools Studio" />
+  <meta property="og:description" content="Extract MP4 video and audio streams from public YouTube videos, Shorts, and Facebook Reels." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://smart-media-tools-beryl.vercel.app/video-downloader.html" />
+
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5529200818775661" crossorigin="anonymous"></script>
+
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
+    "@graph": [
       {
-        "@type": "Question",
-        "name": "How do I download YouTube Shorts and Facebook Reels?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Paste the public YouTube Shorts or Facebook Reels URL into the box above, click Extract, and choose the available MP4 video or audio link."
+        "@type": "WebApplication",
+        "name": "Video Downloader — Smart Tools Studio",
+        "url": "https://smart-media-tools-beryl.vercel.app/video-downloader.html",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
         }
       },
       {
-        "@type": "Question",
-        "name": "Which formats are supported?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Available video streams are returned as MP4 links and audio streams where supported by the source."
-        }
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do I download YouTube Shorts and Facebook Reels?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Paste the public YouTube Shorts or Facebook Reels URL into the box above, click Extract, and choose the available MP4 video or audio link."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which formats are supported?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Available video streams are returned as MP4 links and audio streams where supported by the source."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why do private or login-locked posts fail?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Only public, accessible media links can be resolved reliably through the API."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does this work on Android browsers and desktop?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, the layout is responsive across mobile browsers, tablets, and laptops."
+            }
+          }
+        ]
       }
     ]
   }
   </script>
+
+  <link rel="stylesheet" href="./assets/studio.css" />
 </head>
 <body>
   <header class="topbar">
@@ -63,8 +104,15 @@
     <section class="card seo-guide">
       <h2>YouTube Shorts &amp; Facebook Reels Download Guide</h2>
       <p class="muted">
-        Connects to the Smart Tools Studio extraction API to return video and audio stream links where available.
+        Smart Tools Studio helps you fetch available video and audio streams from public YouTube videos,
+        Shorts, and Facebook Reels without installing heavy desktop software.
       </p>
+      <h3>Steps to Extract a Link</h3>
+      <ol class="muted">
+        <li>Copy the public link from YouTube or Facebook.</li>
+        <li>Paste it into the extractor input and tap <strong>Extract</strong>.</li>
+        <li>Select the video or audio option shown in the result card.</li>
+      </ol>
       <details class="faq" open>
         <summary>How do I download YouTube Shorts and Facebook Reels?</summary>
         <p class="muted">Paste the public YouTube Shorts or Facebook Reels URL into the box above, click Extract, and choose the available MP4 video or audio link.</p>
@@ -73,25 +121,33 @@
         <summary>Which formats are supported?</summary>
         <p class="muted">Available video streams are returned as MP4 links and audio streams where supported by the source.</p>
       </details>
+      <details class="faq">
+        <summary>Why do private or login-locked posts fail?</summary>
+        <p class="muted">Only public, accessible media links can be resolved reliably through the API.</p>
+      </details>
+      <details class="faq">
+        <summary>Does this work on Android browsers and desktop?</summary>
+        <p class="muted">Yes, the layout is responsive across mobile browsers, tablets, and laptops.</p>
+      </details>
     </section>
+
     <div class="ad-native" id="adNativeSlot"></div>
   </main>
 
-  <footer class="footer"><div class="wrap"><div class="bottom"><span>© Ali Codes</span><a href="./privacy.html">Privacy</a></div></div></footer>
+  <footer class="footer">
+    <div class="wrap">
+      <div class="bottom">
+        <span>© <span id="yr"></span> Ali Codes</span>
+        <a href="./privacy.html">Privacy</a>
+      </div>
+    </div>
+  </footer>
+
   <script src="./assets/studio.js"></script>
   <script>
+    document.getElementById("yr").textContent = new Date().getFullYear();
     const API_URL = "https://khanali.pythonanywhere.com/api/extract";
     const urlInput = document.getElementById("urlInput"), extractBtn = document.getElementById("extractBtn"), statusEl = document.getElementById("status"), resultEl = document.getElementById("result");
-
-    function isSafeHttpUrl(u) {
-      try {
-        const parsed = new URL(u);
-        return parsed.protocol === "https:" || parsed.protocol === "http:";
-      } catch (_) {
-        return false;
-      }
-    }
-
     extractBtn.addEventListener("click", async () => {
       const url = urlInput.value.trim();
       if (!url) { statusEl.className = "status err"; statusEl.textContent = "Please enter a valid video URL."; return; }
@@ -101,35 +157,11 @@
         const data = await res.json();
         if (!res.ok || data.error) throw new Error(data.error || `HTTP ${res.status}`);
         statusEl.className = "status ok"; statusEl.textContent = data.title || "Video ready";
-
-        resultEl.innerHTML = "";
-        if (data.thumbnail && isSafeHttpUrl(data.thumbnail)) {
-          const img = document.createElement("img");
-          img.src = data.thumbnail;
-          img.alt = "Thumbnail";
-          img.style.cssText = "max-width:340px;border-radius:14px;display:block;margin-bottom:12px";
-          resultEl.appendChild(img);
-        }
-
-        const controls = document.createElement("div");
-        controls.className = "controls";
-
-        const addBtn = (label, href, cls) => {
-          if (!href || !isSafeHttpUrl(href)) return;
-          const a = document.createElement("a");
-          a.className = `btn ${cls}`;
-          a.href = href;
-          a.target = "_blank";
-          a.rel = "noopener noreferrer";
-          a.textContent = label;
-          controls.appendChild(a);
-        };
-
-        addBtn("Download Video", data.full_video_url, "primary");
-        addBtn("Download Audio", data.audio_url, "secondary");
-        addBtn("Sponsor Link", "https://araplhn.org/4/3f49bde02a765adc852a55b669fb7992", "offer");
-
-        resultEl.appendChild(controls);
+        const links = [];
+        if (data.full_video_url) links.push(`<a class="btn primary" href="${data.full_video_url}" target="_blank" rel="noopener">Download Video</a>`);
+        if (data.audio_url) links.push(`<a class="btn secondary" href="${data.audio_url}" target="_blank" rel="noopener">Download Audio</a>`);
+        links.push(`<a class="btn offer" data-smartlink href="https://araplhn.org/4/3f49bde02a765adc852a55b669fb7992" target="_blank" rel="noopener">Sponsor Link</a>`);
+        resultEl.innerHTML = `${data.thumbnail ? `<img src="${data.thumbnail}" alt="Thumbnail" style="max-width:340px;border-radius:14px;display:block;margin-bottom:12px" />` : ""}<div class="controls">${links.join("")}</div>`;
         resultEl.style.display = "block";
       } catch (err) {
         statusEl.className = "status err"; statusEl.textContent = "Error: " + err.message;
