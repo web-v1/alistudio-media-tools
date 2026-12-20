@@ -4,10 +4,56 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <meta name="theme-color" content="#f7f3ec" />
-  <title>Online Chess — Smart Tools Studio</title>
-  <meta name="description" content="Play Chess locally, against AI, or online with friends using a room code." />
+  <title>Online Chess — 2 Player, AI &amp; Room Code | Smart Tools Studio</title>
+  <meta name="description" content="Play free online Chess in your browser with real piece rules: local 2-player mode, AI opponent, or live multiplayer with friends using a PeerJS room code." />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <link rel="canonical" href="https://smart-media-tools-beryl.vercel.app/chess.html" />
+  <meta property="og:title" content="Online Chess — Smart Tools Studio" />
+  <meta property="og:description" content="Play Chess locally, against AI, or online with a friend via room code." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://smart-media-tools-beryl.vercel.app/chess.html" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5529200818775661" crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Online Chess — Smart Tools Studio",
+        "url": "https://smart-media-tools-beryl.vercel.app/chess.html",
+        "applicationCategory": "GameApplication",
+        "operatingSystem": "Any",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do I play Chess online with a friend?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Tap Create Room, share the generated room code with your friend, and have them paste it and click Join."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I play Chess against AI or locally?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, tap 2 Players for local pass-and-play or Vs AI to play against the computer."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
   <link rel="stylesheet" href="./assets/studio.css" />
+  <style>
+    .sq.hint{box-shadow:inset 0 0 0 3px #789783}
+    .sq.cap{background:#f3d5de !important}
+  </style>
 </head>
 <body>
   <header class="topbar">
@@ -27,7 +73,7 @@
     </div>
 
     <section class="card">
-      <div class="ctitle"><div class="ico">♟️</div><div><h1>Online Chess</h1><p class="muted">2 Players, AI Opponent, or Room Code Multiplayer</p></div></div>
+      <div class="ctitle"><div class="ico">♟️</div><div><h1>Online Chess</h1><p class="muted">Real rules: Pawns, Knights, Bishops, Rooks, Queens, Kings, Check &amp; AI</p></div></div>
       <div class="controls">
         <button class="small" id="btn2p">2 Players</button>
         <button class="small" id="btnAi">Vs AI</button>
@@ -39,60 +85,184 @@
       <div class="chess-board" id="chessBoard"></div>
     </section>
 
-    <section class="card">
+    <section class="card seo-guide">
       <h2>Chess Rules &amp; FAQ</h2>
-      <p class="muted">Tap a piece, then tap a destination square. Syncs moves over PeerJS in room mode.</p>
+      <p class="muted">Tap a piece to see legal moves (highlighted), then tap a destination square. Syncs legal moves over PeerJS in room mode.</p>
+      <details class="faq" open>
+        <summary>How do I play Chess online with a friend?</summary>
+        <p class="muted">Tap Create Room, share the generated room code with your friend, and have them paste it and click Join.</p>
+      </details>
+      <details class="faq">
+        <summary>Can I play Chess against AI or locally?</summary>
+        <p class="muted">Yes, tap 2 Players for local pass-and-play or Vs AI to play against the computer.</p>
+      </details>
     </section>
     <div class="ad-native" id="adNativeSlot"></div>
   </main>
 
-  <footer class="footer"><div class="wrap"><div class="bottom"><span>© Ali Codes</span><a href="./privacy.html">Privacy</a></div></div></footer>
+  <footer class="footer"><div class="wrap"><div class="bottom"><span>© <span id="yr"></span> Ali Codes</span><a href="./privacy.html">Privacy</a></div></div></footer>
   <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
   <script src="./assets/studio.js"></script>
   <script>
-    const START=[["♜","♞","♝","♛","♚","♝","♞","♜"],["♟","♟","♟","♟","♟","♟","♟","♟"],["","","","","","","",""],["","","","","","","",""],["","","","","","","",""],["","","","","","","",""],["♙","♙","♙","♙","♙","♙","♙","♙"],["♖","♘","♗","♕","♔","♗","♘","♖"]];
-    const isWhite=p=>"♙♖♘♗♕♔".includes(p), isBlack=p=>"♟♜♞♝♛♚".includes(p);
-    let b=START.map(r=>[...r]), turn="w", sel=null, vsAi=false, peer=null, conn=null, mySide=null;
+    document.getElementById("yr").textContent = new Date().getFullYear();
+    const START=[
+      ["♜","♞","♝","♛","♚","♝","♞","♜"],
+      ["♟","♟","♟","♟","♟","♟","♟","♟"],
+      ["","","","","","","",""],
+      ["","","","","","","",""],
+      ["","","","","","","",""],
+      ["","","","","","","",""],
+      ["♙","♙","♙","♙","♙","♙","♙","♙"],
+      ["♖","♘","♗","♕","♔","♗","♘","♖"]
+    ];
+    const WHITE=new Set(["♙","♖","♘","♗","♕","♔"]);
+    const BLACK=new Set(["♟","♜","♞","♝","♛","♚"]);
+    const VAL={"♙":1,"♟":1,"♘":3,"♞":3,"♗":3,"♝":3,"♖":5,"♜":5,"♕":9,"♛":9,"♔":100,"♚":100};
+    const sideOf=p=>WHITE.has(p)?"w":BLACK.has(p)?"b":null;
+    const inBounds=(r,c)=>r>=0&&r<8&&c>=0&&c<8;
+
+    let b=START.map(r=>[...r]), turn="w", sel=null, legal=[], vsAi=false, peer=null, conn=null, mySide=null, gameOver=false;
     const boardEl=document.getElementById("chessBoard"), statusEl=document.getElementById("chessStatus");
+
+    function pathClear(board,r1,c1,r2,c2){
+      const dr=Math.sign(r2-r1), dc=Math.sign(c2-c1);
+      let r=r1+dr, c=c1+dc;
+      while(r!==r2||c!==c2){ if(board[r][c]) return false; r+=dr; c+=dc; }
+      return true;
+    }
+
+    function pseudoMoves(board,r,c){
+      const p=board[r][c], side=sideOf(p); if(!side) return [];
+      const out=[];
+      const push=(nr,nc)=>{ if(!inBounds(nr,nc)) return; const t=board[nr][nc]; if(!t||sideOf(t)!==side) out.push([nr,nc]); };
+      if(p==="♙"||p==="♟"){
+        const dir=p==="♙"?-1:1, startRow=p==="♙"?6:1;
+        if(inBounds(r+dir,c)&&!board[r+dir][c]){
+          out.push([r+dir,c]);
+          if(r===startRow&&!board[r+2*dir][c]) out.push([r+2*dir,c]);
+        }
+        for(const dc of [-1,1]){
+          const nr=r+dir, nc=c+dc;
+          if(inBounds(nr,nc)&&board[nr][nc]&&sideOf(board[nr][nc])!==side) out.push([nr,nc]);
+        }
+      } else if(p==="♘"||p==="♞"){
+        for(const [dr,dc] of [[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]]) push(r+dr,c+dc);
+      } else if(p==="♔"||p==="♚"){
+        for(let dr=-1;dr<=1;dr++) for(let dc=-1;dc<=1;dc++) if(dr||dc) push(r+dr,c+dc);
+      } else {
+        const dirs=[];
+        if(p==="♖"||p==="♜"||p==="♕"||p==="♛") dirs.push([-1,0],[1,0],[0,-1],[0,1]);
+        if(p==="♗"||p==="♝"||p==="♕"||p==="♛") dirs.push([-1,-1],[-1,1],[1,-1],[1,1]);
+        for(const [dr,dc] of dirs){
+          let nr=r+dr, nc=c+dc;
+          while(inBounds(nr,nc)){
+            const t=board[nr][nc];
+            if(!t){ out.push([nr,nc]); }
+            else { if(sideOf(t)!==side) out.push([nr,nc]); break; }
+            nr+=dr; nc+=dc;
+          }
+        }
+      }
+      return out;
+    }
+
+    function kingPos(board,side){
+      const k=side==="w"?"♔":"♚";
+      for(let r=0;r<8;r++) for(let c=0;c<8;c++) if(board[r][c]===k) return [r,c];
+      return null;
+    }
+
+    function isInCheck(board,side){
+      const kp=kingPos(board,side); if(!kp) return true;
+      const opp=side==="w"?"b":"w";
+      for(let r=0;r<8;r++) for(let c=0;c<8;c++){
+        if(sideOf(board[r][c])===opp){
+          if(pseudoMoves(board,r,c).some(([nr,nc])=>nr===kp[0]&&nc===kp[1])) return true;
+        }
+      }
+      return false;
+    }
+
+    function legalMovesFor(board,r,c){
+      const side=sideOf(board[r][c]); if(!side) return [];
+      return pseudoMoves(board,r,c).filter(([nr,nc])=>{
+        const copy=board.map(row=>[...row]);
+        copy[nr][nc]=copy[r][c]; copy[r][c]="";
+        return !isInCheck(copy,side);
+      });
+    }
+
+    function allLegalMoves(board,side){
+      const list=[];
+      for(let r=0;r<8;r++) for(let c=0;c<8;c++){
+        if(sideOf(board[r][c])===side){
+          for(const [nr,nc] of legalMovesFor(board,r,c)) list.push([r,c,nr,nc]);
+        }
+      }
+      return list;
+    }
+
     function render(){
       boardEl.innerHTML="";
-      for(let r=0;r<8;r++)for(let c=0;c<8;c++){
+      for(let r=0;r<8;r++) for(let c=0;c<8;c++){
         const btn=document.createElement("button");
-        btn.className="sq "+((r+c)%2===0?"light":"dark")+(sel&&sel[0]===r&&sel[1]===c?" sel":"");
+        const isSel=sel&&sel[0]===r&&sel[1]===c;
+        const isHint=legal.some(([nr,nc])=>nr===r&&nc===c);
+        const isCap=isHint&&!!b[r][c];
+        btn.className="sq "+((r+c)%2===0?"light":"dark")+(isSel?" sel":"")+(isHint?" hint":"")+(isCap?" cap":"");
         btn.textContent=b[r][c];
         btn.onclick=()=>onSq(r,c);
         boardEl.appendChild(btn);
       }
-      statusEl.textContent=(turn==="w"?"White":"Black")+" to move"+(mySide?" (You: "+(mySide==="w"?"White":"Black")+")":"");
+      const moves=allLegalMoves(b,turn);
+      const inChk=isInCheck(b,turn);
+      if(!moves.length){
+        gameOver=true;
+        statusEl.textContent=inChk?`Checkmate! ${(turn==="w"?"Black":"White")} wins`:`Stalemate — Draw`;
+      } else {
+        gameOver=false;
+        statusEl.textContent=(turn==="w"?"White":"Black")+" to move"+(inChk?" — CHECK!":"")+(mySide?" (You: "+(mySide==="w"?"White":"Black")+")":"");
+      }
     }
-    function doMove(r1,c1,r2,c2,remote=false){
-      const p=b[r1][c1]; if(!p)return;
-      b[r2][c2]=p; b[r1][c1]=""; turn=turn==="w"?"b":"w"; sel=null; render();
-      if(!remote&&conn?.open)conn.send({type:"move",r1,c1,r2,c2});
-      if(!remote&&vsAi&&turn==="b")setTimeout(aiMove,300);
+
+    function applyMove(r1,c1,r2,c2,remote=false){
+      let p=b[r1][c1];
+      if(p==="♙"&&r2===0) p="♕";
+      if(p==="♟"&&r2===7) p="♛";
+      b[r2][c2]=p; b[r1][c1]="";
+      turn=turn==="w"?"b":"w"; sel=null; legal=[];
+      render();
+      if(!remote&&conn?.open) conn.send({type:"move",r1,c1,r2,c2});
+      if(!remote&&vsAi&&!gameOver&&turn==="b") setTimeout(aiMove,260);
     }
+
     function aiMove(){
-      const moves=[];
-      for(let r=0;r<8;r++)for(let c=0;c<8;c++)if(isBlack(b[r][c])){
-        for(let nr=Math.max(0,r-1);nr<=Math.min(7,r+1);nr++)for(let nc=Math.max(0,c-1);nc<=Math.min(7,c+1);nc++)
-          if((nr!==r||nc!==c)&&!isBlack(b[nr][nc]))moves.push([r,c,nr,nc]);
-      }
-      if(moves.length){const m=moves[Math.floor(Math.random()*moves.length)];doMove(...m,true)}
+      const moves=allLegalMoves(b,"b");
+      if(!moves.length) return;
+      moves.sort((a,c)=> (VAL[b[c[2]][c[3]]]||0) - (VAL[b[a[2]][a[3]]]||0));
+      const pool=moves.slice(0,Math.min(3,moves.length));
+      const m=pool[Math.floor(Math.random()*pool.length)];
+      applyMove(...m,true);
     }
+
     function onSq(r,c){
-      if(mySide&&turn!==mySide)return;
-      const p=b[r][c];
-      if(sel){
-        if(sel[0]===r&&sel[1]===c){sel=null;render();return}
-        const ok=(turn==="w"&&isWhite(b[sel[0]][sel[1]]))||(turn==="b"&&isBlack(b[sel[0]][sel[1]]));
-        if(ok&&!((turn==="w"&&isWhite(p))||(turn==="b"&&isBlack(p)))){doMove(sel[0],sel[1],r,c);return}
+      if(gameOver) return;
+      if(mySide&&turn!==mySide) return;
+      if(sel && legal.some(([nr,nc])=>nr===r&&nc===c)){
+        applyMove(sel[0],sel[1],r,c);
+        return;
       }
-      if((turn==="w"&&isWhite(p))||(turn==="b"&&isBlack(p))){sel=[r,c];render()}
+      if(sideOf(b[r][c])===turn){
+        if(sel&&sel[0]===r&&sel[1]===c){ sel=null; legal=[]; }
+        else { sel=[r,c]; legal=legalMovesFor(b,r,c); }
+        render();
+      }
     }
-    function reset(ai=false){b=START.map(r=>[...r]);turn="w";sel=null;vsAi=ai;mySide=null;render()}
+
+    function reset(ai=false){b=START.map(r=>[...r]);turn="w";sel=null;legal=[];vsAi=ai;mySide=null;gameOver=false;render()}
     document.getElementById("btn2p").onclick=()=>reset(false);
     document.getElementById("btnAi").onclick=()=>reset(true);
-    function bindConn(c,side){conn=c;mySide=side;reset(false);mySide=side;c.on("data",d=>{if(d?.type==="move")doMove(d.r1,d.c1,d.r2,d.c2,true)});render()}
+    function bindConn(c,side){conn=c;reset(false);mySide=side;c.on("data",d=>{if(d?.type==="move")applyMove(d.r1,d.c1,d.r2,d.c2,true)});render()}
     document.getElementById("btnHost").onclick=()=>{if(!window.Peer)return;peer=new Peer();peer.on("open",id=>{statusEl.textContent="Room code: "+id;peer.on("connection",c=>bindConn(c,"w"))})};
     document.getElementById("btnJoin").onclick=()=>{const id=document.getElementById("roomInput").value.trim();if(!id||!window.Peer)return;peer=new Peer();peer.on("open",()=>bindConn(peer.connect(id,{reliable:true}),"b"))};
     render();
