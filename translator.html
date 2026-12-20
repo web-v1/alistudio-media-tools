@@ -4,9 +4,51 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <meta name="theme-color" content="#f7f3ec" />
-  <title>Language Translator — Smart Tools Studio</title>
-  <meta name="description" content="Translate text between English, Nepali, Hindi, Spanish, French, Arabic, Chinese, Japanese, Korean, and more." />
+  <title>Language Translator — English, Nepali, Hindi &amp; More | Smart Tools Studio</title>
+  <meta name="description" content="Free online language translator for English, Nepali, Hindi, Spanish, French, Arabic, Chinese, Japanese, Korean, and more. Fast browser translation." />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <link rel="canonical" href="https://smart-media-tools-beryl.vercel.app/translator.html" />
+  <meta property="og:title" content="Language Translator — Smart Tools Studio" />
+  <meta property="og:description" content="Translate text between English, Nepali, Hindi, and global languages instantly in your browser." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://smart-media-tools-beryl.vercel.app/translator.html" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5529200818775661" crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Language Translator — Smart Tools Studio",
+        "url": "https://smart-media-tools-beryl.vercel.app/translator.html",
+        "applicationCategory": "UtilityApplication",
+        "operatingSystem": "Any",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can I translate between English, Nepali, and Hindi?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, select your source and target languages—including English, Nepali, and Hindi—and tap Translate."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why is the swap button disabled on Auto?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Pick an explicit source language first so both language dropdowns can swap cleanly."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
   <link rel="stylesheet" href="./assets/studio.css" />
 </head>
 <body>
@@ -38,12 +80,26 @@
       <div class="output" id="out">Translation appears here.</div>
       <div class="status" id="st"></div>
     </section>
+
+    <section class="card seo-guide">
+      <h2>Online Language Translator — English, Nepali, Hindi &amp; More</h2>
+      <p class="muted">Translate captions, study notes, and short messages quickly in your browser.</p>
+      <details class="faq" open>
+        <summary>Can I translate between English, Nepali, and Hindi?</summary>
+        <p class="muted">Yes, select your source and target languages—including English, Nepali, and Hindi—and tap Translate.</p>
+      </details>
+      <details class="faq">
+        <summary>Why is the swap button disabled on Auto?</summary>
+        <p class="muted">Pick an explicit source language first so both language dropdowns can swap cleanly.</p>
+      </details>
+    </section>
     <div class="ad-native" id="adNativeSlot"></div>
   </main>
 
-  <footer class="footer"><div class="wrap"><div class="bottom"><span>© Ali Codes</span><a href="./privacy.html">Privacy</a></div></div></footer>
+  <footer class="footer"><div class="wrap"><div class="bottom"><span>© <span id="yr"></span> Ali Codes</span><a href="./privacy.html">Privacy</a></div></div></footer>
   <script src="./assets/studio.js"></script>
   <script>
+    document.getElementById("yr").textContent = new Date().getFullYear();
     const $=id=>document.getElementById(id);
     $('swap').onclick=()=>{if($('from').value==='auto')return;const t=$('from').value;$('from').value=$('to').value;$('to').value=t};
     $('go').onclick=async()=>{const q=$('src').value.trim();if(!q)return;$('st').textContent='Translating…';const f=$('from').value==='auto'?'en':$('from').value;const r=await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(q)}&langpair=${f}|${$('to').value}`);const d=await r.json();$('out').textContent=d.responseData?.translatedText||'No output';$('st').textContent='Done.'};
