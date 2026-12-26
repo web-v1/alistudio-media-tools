@@ -6,13 +6,14 @@
   <meta name="theme-color" content="#f7f3ec" />
   <title>Tic-Tac-Toe — AI &amp; Rooms | Ali Codes</title>
 
-  <meta name="description" content="Play Tic-Tac-Toe locally (2 players), against AI, or online with a friend using a PeerJS room code." />
+  <meta name="description" content="Play Tic-Tac-Toe online for free in local 2-player mode, against AI, or with a friend using a PeerJS room code." />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <link rel="canonical" href="https://smart-media-tools-beryl.vercel.app/tictactoe.html" />
-  <meta property="og:title" content="Online Tic-Tac-Toe — Smart Tools Studio" />
+  <meta property="og:title" content="Tic-Tac-Toe — AI &amp; Rooms | Ali Codes" />
   <meta property="og:description" content="Play Tic-Tac-Toe locally, vs AI, or live online with a room code." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://smart-media-tools-beryl.vercel.app/tictactoe.html" />
+  <meta property="og:site_name" content="Ali Codes" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5529200818775661" crossorigin="anonymous"></script>
   <script type="application/ld+json">
   {
@@ -22,6 +23,7 @@
         "@type": "WebApplication",
         "name": "Online Tic-Tac-Toe — Smart Tools Studio",
         "url": "https://smart-media-tools-beryl.vercel.app/tictactoe.html",
+        "description": "Free online Tic-Tac-Toe game with local pass-and-play, AI opponent, and PeerJS room-code multiplayer.",
         "applicationCategory": "GameApplication",
         "operatingSystem": "Any",
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
@@ -43,6 +45,14 @@
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "Line up three of your marks (X or O) horizontally, vertically, or diagonally before your opponent does."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I switch between AI and local mode anytime?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Tap 2 Players (Local) or Vs AI at any time to reset the board and switch modes."
             }
           }
         ]
@@ -70,33 +80,56 @@
     </div>
 
     <section class="card">
-      <div class="ctitle"><div class="ico">⭕</div><div><h1>Online Tic-Tac-Toe</h1><p class="muted">2 Real Players, AI Mode, or Room Code Multiplayer</p></div></div>
+      <div class="ctitle">
+        <div class="ico">⭕</div>
+        <div>
+          <h1>Online Tic-Tac-Toe</h1>
+          <p class="muted">2 Real Players, AI Mode, or Room Code Multiplayer</p>
+        </div>
+      </div>
       <div class="tic">
         <div>
-          <div class="gameinfo" id="gameStatus">Your turn — X</div>
-          <div class="board" id="board">
-            <button class="cell" data-i="0"></button><button class="cell" data-i="1"></button><button class="cell" data-i="2"></button>
-            <button class="cell" data-i="3"></button><button class="cell" data-i="4"></button><button class="cell" data-i="5"></button>
-            <button class="cell" data-i="6"></button><button class="cell" data-i="7"></button><button class="cell" data-i="8"></button>
+          <div class="gameinfo" id="gameStatus" aria-live="polite">Turn — X</div>
+          <div class="board" id="board" role="grid" aria-label="Tic-Tac-Toe board">
+            <button class="cell" type="button" data-i="0" aria-label="Square 1"></button>
+            <button class="cell" type="button" data-i="1" aria-label="Square 2"></button>
+            <button class="cell" type="button" data-i="2" aria-label="Square 3"></button>
+            <button class="cell" type="button" data-i="3" aria-label="Square 4"></button>
+            <button class="cell" type="button" data-i="4" aria-label="Square 5"></button>
+            <button class="cell" type="button" data-i="5" aria-label="Square 6"></button>
+            <button class="cell" type="button" data-i="6" aria-label="Square 7"></button>
+            <button class="cell" type="button" data-i="7" aria-label="Square 8"></button>
+            <button class="cell" type="button" data-i="8" aria-label="Square 9"></button>
           </div>
           <div class="controls" style="justify-content:center">
-            <button class="small" id="resetGame">2 Players (Local)</button>
-            <button class="small" id="aiGame">Vs AI</button>
+            <button class="small" type="button" id="resetGame">2 Players (Local)</button>
+            <button class="small" type="button" id="aiGame">Vs AI</button>
           </div>
         </div>
         <div>
           <b>Play with a friend (Room Code)</b>
-          <div class="controls"><button class="btn primary" id="createRoom">Create Room</button></div>
+          <div class="controls"><button class="btn primary" type="button" id="createRoom">Create Room</button></div>
           <div class="output" id="roomCode">Room code appears here.</div>
-          <div class="row"><input id="joinCode" class="field" placeholder="Enter friend's room code" /><button class="small" id="joinRoom">Join</button></div>
-          <div class="status" id="onlineStatus">Local 2-player mode.</div>
+          <div class="row">
+            <input id="joinCode" class="field" placeholder="Enter friend's room code" aria-label="Friend's room code" />
+            <button class="small" type="button" id="joinRoom">Join</button>
+          </div>
+          <div class="status" id="onlineStatus" aria-live="polite">Local 2-player mode.</div>
         </div>
       </div>
     </section>
 
     <section class="card seo-guide">
       <h2>How to Play &amp; FAQ</h2>
-      <p class="muted">Get three marks in a row horizontally, vertically, or diagonally. Share your PeerJS room code to play live with a friend.</p>
+      <p class="muted">Get three marks in a row horizontally, vertically, or diagonally before your opponent. Play offline on one screen, challenge the built-in AI, or connect via a PeerJS room code.</p>
+
+      <h3>Quick Tips</h3>
+      <ul class="muted" style="padding-left:20px;line-height:1.7;">
+        <li>Opening on the center square gives you control over four winning lines.</li>
+        <li>In online rooms, the host plays as <strong>X</strong> and the guest joins as <strong>O</strong>.</li>
+      </ul>
+
+      <h3>Frequently Asked Questions</h3>
       <details class="faq" open>
         <summary>How do I play Tic-Tac-Toe with a friend online?</summary>
         <p class="muted">Click Create Room, share the room code with your friend, and ask them to enter it and click Join.</p>
@@ -104,6 +137,10 @@
       <details class="faq">
         <summary>How do you win Tic-Tac-Toe?</summary>
         <p class="muted">Line up three of your marks (X or O) horizontally, vertically, or diagonally before your opponent does.</p>
+      </details>
+      <details class="faq">
+        <summary>Can I switch between AI and local mode anytime?</summary>
+        <p class="muted">Yes. Tap 2 Players (Local) or Vs AI at any time to reset the board and switch modes.</p>
       </details>
     </section>
     <div class="ad-native" id="adNativeSlot"></div>
@@ -114,21 +151,100 @@
   <script src="./assets/studio.js"></script>
   <script>
     document.getElementById("yr").textContent = new Date().getFullYear();
-    const $=id=>document.getElementById(id);
-    let board=Array(9).fill(''),turn='X',done=false,mode='local',myMark='X',peer=null,conn=null,againstAI=false;
-    const wins=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
-    const winner=()=>{for(const w of wins)if(board[w[0]]&&board[w[0]]===board[w[1]]&&board[w[1]]===board[w[2]])return board[w[0]];return board.every(Boolean)?'draw':null};
-    function paint(){document.querySelectorAll('.cell').forEach((b,i)=>{b.textContent=board[i];b.className='cell '+(board[i]==='X'?'x':'');b.disabled=done||!!board[i]||(mode==='online'&&turn!==myMark)});const r=winner();if(r){done=true;$('gameStatus').textContent=r==='draw'?'Draw!':r+' wins!'}else $('gameStatus').textContent=mode==='online'?(turn===myMark?'Your turn — '+turn:'Waiting for friend…'):'Turn — '+turn}
-    function reset(){board=Array(9).fill('');turn='X';done=false;paint()}
-    function move(i){if(done||board[i]||(mode==='online'&&turn!==myMark))return;const m=turn;board[i]=m;turn=m==='X'?'O':'X';paint();if(mode==='online'&&conn?.open)conn.send({type:'move',i,mark:m});if(againstAI&&m==='X'&&!done)setTimeout(aiMove,320)}
-    function aiMove(){if(done)return;const empty=board.map((v,i)=>v?null:i).filter(v=>v!==null);let choice;for(const m of ['O','X'])for(const i of empty){board[i]=m;if(winner()===m){choice=i;board[i]='';break}board[i]=''}if(choice===undefined&&board[4]==='')choice=4;if(choice===undefined)choice=empty[Math.floor(Math.random()*empty.length)];board[choice]='O';turn='X';paint()}
-    document.querySelectorAll('.cell').forEach(b=>b.onclick=()=>move(+b.dataset.i));
-    function closePeer(){if(conn){try{conn.close()}catch(_){}conn=null}if(peer){try{peer.destroy()}catch(_){}peer=null}}
-    $('resetGame').onclick=()=>{closePeer();mode='local';againstAI=false;reset();$('onlineStatus').textContent='Local 2-player mode.'};
-    $('aiGame').onclick=()=>{closePeer();mode='local';againstAI=true;reset();$('onlineStatus').textContent='Playing vs AI (You = X).'};
-    function connect(c,role){conn=c;mode='online';againstAI=false;myMark=role==='host'?'X':'O';c.on('open',()=>{$('onlineStatus').textContent='Connected! You are '+myMark;reset()});c.on('data',d=>{if(d?.type==='move'&&!board[d.i]&&!done){board[d.i]=d.mark;turn=d.mark==='X'?'O':'X';paint()}})}
-    $('createRoom').onclick=()=>{if(!window.Peer)return;closePeer();peer=new Peer();peer.on('open',id=>{$('roomCode').textContent='Code: '+id;$('onlineStatus').textContent='Waiting for friend…';peer.on('connection',c=>connect(c,'host'))})};
-    $('joinRoom').onclick=()=>{const id=$('joinCode').value.trim();if(!id||!window.Peer)return;closePeer();peer=new Peer();peer.on('open',()=>connect(peer.connect(id,{reliable:true}),'guest'))};
+    const $ = id => document.getElementById(id);
+    let board = Array(9).fill(""), turn = "X", done = false, mode = "local", myMark = "X", peer = null, conn = null, againstAI = false;
+    const wins = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+
+    function winner() {
+      for (const w of wins) if (board[w[0]] && board[w[0]] === board[w[1]] && board[w[1]] === board[w[2]]) return board[w[0]];
+      return board.every(Boolean) ? "draw" : null;
+    }
+
+    function paint() {
+      document.querySelectorAll(".cell").forEach((b, i) => {
+        b.textContent = board[i];
+        b.className = "cell " + (board[i] === "X" ? "x" : "");
+        b.disabled = done || !!board[i] || (mode === "online" && turn !== myMark);
+      });
+      const r = winner();
+      if (r) {
+        done = true;
+        $("gameStatus").textContent = r === "draw" ? "Draw!" : r + " wins!";
+      } else {
+        $("gameStatus").textContent = mode === "online"
+          ? (turn === myMark ? "Your turn — " + turn : "Waiting for friend…")
+          : "Turn — " + turn;
+      }
+    }
+
+    function reset() { board = Array(9).fill(""); turn = "X"; done = false; paint(); }
+
+    function move(i) {
+      if (done || board[i] || (mode === "online" && turn !== myMark)) return;
+      const m = turn;
+      board[i] = m;
+      turn = m === "X" ? "O" : "X";
+      paint();
+      if (mode === "online" && conn && conn.open) conn.send({ type: "move", i, mark: m });
+      if (againstAI && m === "X" && !done) setTimeout(aiMove, 320);
+    }
+
+    function aiMove() {
+      if (done) return;
+      const empty = board.map((v, i) => v ? null : i).filter(v => v !== null);
+      let choice;
+      for (const m of ["O", "X"]) {
+        for (const i of empty) {
+          board[i] = m;
+          if (winner() === m) { choice = i; board[i] = ""; break; }
+          board[i] = "";
+        }
+        if (choice !== undefined) break;
+      }
+      if (choice === undefined && board[4] === "") choice = 4;
+      if (choice === undefined) choice = empty[Math.floor(Math.random() * empty.length)];
+      if (choice === undefined) return;
+      board[choice] = "O";
+      turn = "X";
+      paint();
+    }
+
+    document.querySelectorAll(".cell").forEach(b => b.addEventListener("click", () => move(+b.dataset.i)));
+
+    function closePeer() {
+      if (conn) { try { conn.close(); } catch (_) {} conn = null; }
+      if (peer) { try { peer.destroy(); } catch (_) {} peer = null; }
+    }
+
+    $("resetGame").addEventListener("click", () => { closePeer(); mode = "local"; againstAI = false; reset(); $("onlineStatus").textContent = "Local 2-player mode."; });
+    $("aiGame").addEventListener("click", () => { closePeer(); mode = "local"; againstAI = true; reset(); $("onlineStatus").textContent = "Playing vs AI (You = X)."; });
+
+    function connect(c, role) {
+      conn = c; mode = "online"; againstAI = false; myMark = role === "host" ? "X" : "O";
+      c.on("open", () => { $("onlineStatus").textContent = "Connected! You are " + myMark; reset(); });
+      c.on("data", d => { if (d && d.type === "move" && !board[d.i] && !done) { board[d.i] = d.mark; turn = d.mark === "X" ? "O" : "X"; paint(); } });
+      c.on("error", () => { $("onlineStatus").textContent = "Connection error."; });
+    }
+
+    $("createRoom").addEventListener("click", () => {
+      if (!window.Peer) { $("onlineStatus").textContent = "PeerJS failed to load."; return; }
+      closePeer();
+      peer = new Peer();
+      peer.on("open", id => { $("roomCode").textContent = "Code: " + id; $("onlineStatus").textContent = "Waiting for friend…"; });
+      peer.on("connection", c => connect(c, "host"));
+      peer.on("error", () => { $("onlineStatus").textContent = "Could not create room."; });
+    });
+
+    $("joinRoom").addEventListener("click", () => {
+      const id = $("joinCode").value.trim();
+      if (!id) { $("onlineStatus").textContent = "Enter a room code first."; return; }
+      if (!window.Peer) { $("onlineStatus").textContent = "PeerJS failed to load."; return; }
+      closePeer();
+      peer = new Peer();
+      peer.on("open", () => connect(peer.connect(id, { reliable: true }), "guest"));
+      peer.on("error", () => { $("onlineStatus").textContent = "Could not join room."; });
+    });
+
     paint();
   </script>
 </body>
