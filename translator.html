@@ -6,13 +6,14 @@
   <meta name="theme-color" content="#f7f3ec" />
   <title>Language Translator | Ali Codes</title>
 
-  <meta name="description" content="Free online language translator for English, Nepali, Hindi, Spanish, French, Arabic, Chinese, Japanese, Korean, and more. Fast browser translation." />
+  <meta name="description" content="Free online language translator for English, Nepali, Hindi, Spanish, French, Arabic, Chinese, Japanese, Korean, and more. Instant, private browser-based translation." />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <link rel="canonical" href="https://smart-media-tools-beryl.vercel.app/translator.html" />
-  <meta property="og:title" content="Language Translator — Smart Tools Studio" />
+  <meta property="og:title" content="Language Translator | Ali Codes" />
   <meta property="og:description" content="Translate text between English, Nepali, Hindi, and global languages instantly in your browser." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://smart-media-tools-beryl.vercel.app/translator.html" />
+  <meta property="og:site_name" content="Ali Codes" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5529200818775661" crossorigin="anonymous"></script>
   <script type="application/ld+json">
   {
@@ -22,6 +23,7 @@
         "@type": "WebApplication",
         "name": "Language Translator — Smart Tools Studio",
         "url": "https://smart-media-tools-beryl.vercel.app/translator.html",
+        "description": "Free online browser-based language translator supporting English, Nepali, Hindi, Spanish, French, German, Arabic, Chinese, Japanese, Korean, Russian, Bengali, Urdu, and Turkish.",
         "applicationCategory": "UtilityApplication",
         "operatingSystem": "Any",
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
@@ -34,15 +36,31 @@
             "name": "Can I translate between English, Nepali, and Hindi?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes, select your source and target languages—including English, Nepali, and Hindi—and tap Translate."
+              "text": "Yes. Select your source and target languages—including English, Nepali, and Hindi—paste your text, and tap Translate."
             }
           },
           {
             "@type": "Question",
-            "name": "Why is the swap button disabled on Auto?",
+            "name": "Why is the swap button disabled when Auto is selected?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Pick an explicit source language first so both language dropdowns can swap cleanly."
+              "text": "Auto mode defaults to English as the source language. Choose a specific source language from the first dropdown so both language selectors can swap cleanly."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is this online language translator free to use?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. It is completely free with no login, account registration, or app installation required."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is there a character limit per translation?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "For the fastest and most accurate results, translate short paragraphs, captions, or messages up to 500 characters at a time."
             }
           }
         ]
@@ -70,41 +88,190 @@
     </div>
 
     <section class="card">
-      <div class="ctitle"><div class="ico">🌐</div><div><h1>Language Translator</h1><p class="muted">Translate between many global &amp; regional languages</p></div></div>
-      <textarea id="src" class="field" placeholder="Type or paste text..."></textarea>
-      <div class="row">
-        <select id="from" class="field"><option value="auto">Auto (English default)</option><option value="en">English</option><option value="ne">Nepali</option><option value="hi">Hindi</option><option value="es">Spanish</option><option value="fr">French</option><option value="de">German</option><option value="ar">Arabic</option><option value="zh">Chinese</option><option value="ja">Japanese</option><option value="ko">Korean</option><option value="ru">Russian</option><option value="bn">Bengali</option><option value="ur">Urdu</option><option value="tr">Turkish</option></select>
-        <button class="small" id="swap">⇄</button>
-        <select id="to" class="field"><option value="ne">Nepali</option><option value="en">English</option><option value="hi">Hindi</option><option value="es">Spanish</option><option value="fr">French</option><option value="de">German</option><option value="ar">Arabic</option><option value="zh">Chinese</option><option value="ja">Japanese</option><option value="ko">Korean</option><option value="ru">Russian</option><option value="bn">Bengali</option><option value="ur">Urdu</option><option value="tr">Turkish</option></select>
+      <div class="ctitle">
+        <div class="ico">🌐</div>
+        <div>
+          <h1>Language Translator</h1>
+          <p class="muted">Translate text instantly between global &amp; regional languages</p>
+        </div>
       </div>
-      <div class="controls"><button class="btn primary" id="go">Translate →</button><button class="small" id="copy">Copy</button></div>
-      <div class="output" id="out">Translation appears here.</div>
-      <div class="status" id="st"></div>
+
+      <label for="src" class="muted" style="display:block;font-size:13px;margin-bottom:6px;">Enter text to translate</label>
+      <textarea id="src" class="field" maxlength="1000" placeholder="Type or paste your text here..."></textarea>
+      <div class="muted" style="font-size:12px;text-align:right;margin:-6px 0 10px;"><span id="charCount">0</span> / 1000 characters</div>
+
+      <div class="row">
+        <select id="from" class="field" aria-label="Source language">
+          <option value="auto">Auto (English default)</option>
+          <option value="en">English</option>
+          <option value="ne">Nepali</option>
+          <option value="hi">Hindi</option>
+          <option value="es">Spanish</option>
+          <option value="fr">French</option>
+          <option value="de">German</option>
+          <option value="ar">Arabic</option>
+          <option value="zh">Chinese</option>
+          <option value="ja">Japanese</option>
+          <option value="ko">Korean</option>
+          <option value="ru">Russian</option>
+          <option value="bn">Bengali</option>
+          <option value="ur">Urdu</option>
+          <option value="tr">Turkish</option>
+        </select>
+        <button class="small" id="swap" type="button" title="Swap languages" aria-label="Swap source and target languages">⇄</button>
+        <select id="to" class="field" aria-label="Target language">
+          <option value="ne">Nepali</option>
+          <option value="en">English</option>
+          <option value="hi">Hindi</option>
+          <option value="es">Spanish</option>
+          <option value="fr">French</option>
+          <option value="de">German</option>
+          <option value="ar">Arabic</option>
+          <option value="zh">Chinese</option>
+          <option value="ja">Japanese</option>
+          <option value="ko">Korean</option>
+          <option value="ru">Russian</option>
+          <option value="bn">Bengali</option>
+          <option value="ur">Urdu</option>
+          <option value="tr">Turkish</option>
+        </select>
+      </div>
+
+      <div class="controls">
+        <button class="btn primary" id="go" type="button">Translate →</button>
+        <button class="small" id="copy" type="button">Copy</button>
+        <button class="small" id="clearBtn" type="button">Clear</button>
+      </div>
+
+      <div class="output" id="out" aria-live="polite">Translation appears here.</div>
+      <div class="status" id="st" aria-live="polite"></div>
     </section>
 
     <section class="card seo-guide">
-      <h2>Online Language Translator — English, Nepali, Hindi &amp; More</h2>
-      <p class="muted">Translate captions, study notes, and short messages quickly in your browser.</p>
+      <h2>Free Online Language Translator — English, Nepali, Hindi &amp; More</h2>
+      <p class="muted">Translate captions, study notes, emails, and everyday messages directly in your browser without downloading any app or creating an account. Our lightweight tool is designed for quick, reliable lookups on both mobile and desktop.</p>
+
+      <h3>How to Use the Translator</h3>
+      <ol class="muted" style="padding-left:20px;line-height:1.7;">
+        <li>Paste or type your sentence, paragraph, or caption into the text box above.</li>
+        <li>Choose your source language (or leave it on Auto for English) and select your desired target language.</li>
+        <li>Tap <strong>Translate →</strong> to generate the translation immediately.</li>
+        <li>Use <strong>Copy</strong> to save the translated text to your clipboard, or tap <strong>⇄</strong> to swap languages.</li>
+      </ol>
+
+      <h3>Supported Languages</h3>
+      <p class="muted">Translate across 14 popular regional and international languages: English, Nepali, Hindi, Spanish, French, German, Arabic, Chinese, Japanese, Korean, Russian, Bengali, Urdu, and Turkish.</p>
+
+      <h3>Frequently Asked Questions</h3>
       <details class="faq" open>
         <summary>Can I translate between English, Nepali, and Hindi?</summary>
-        <p class="muted">Yes, select your source and target languages—including English, Nepali, and Hindi—and tap Translate.</p>
+        <p class="muted">Yes. Select your source and target languages—including English, Nepali, and Hindi—paste your text, and tap Translate.</p>
       </details>
       <details class="faq">
-        <summary>Why is the swap button disabled on Auto?</summary>
-        <p class="muted">Pick an explicit source language first so both language dropdowns can swap cleanly.</p>
+        <summary>Why is the swap button disabled when Auto is selected?</summary>
+        <p class="muted">Auto mode defaults to English as the source language. Choose a specific source language from the first dropdown so both language selectors can swap cleanly.</p>
+      </details>
+      <details class="faq">
+        <summary>Is this online language translator free to use?</summary>
+        <p class="muted">Yes. It is completely free with no login, account registration, or app installation required.</p>
+      </details>
+      <details class="faq">
+        <summary>Is there a character limit per translation?</summary>
+        <p class="muted">For the fastest and most accurate results, translate short paragraphs, captions, or messages up to 500 characters at a time.</p>
       </details>
     </section>
+
     <div class="ad-native" id="adNativeSlot"></div>
   </main>
 
-  <footer class="footer"><div class="wrap"><div class="bottom"><span>© <span id="yr"></span> Ali Codes</span><a href="./privacy.html">Privacy</a></div></div></footer>
+  <footer class="footer">
+    <div class="wrap">
+      <div class="bottom">
+        <span>© <span id="yr"></span> Ali Codes</span>
+        <a href="./privacy.html">Privacy</a>
+      </div>
+    </div>
+  </footer>
+
   <script src="./assets/studio.js"></script>
   <script>
     document.getElementById("yr").textContent = new Date().getFullYear();
-    const $=id=>document.getElementById(id);
-    $('swap').onclick=()=>{if($('from').value==='auto')return;const t=$('from').value;$('from').value=$('to').value;$('to').value=t};
-    $('go').onclick=async()=>{const q=$('src').value.trim();if(!q)return;$('st').textContent='Translating…';const f=$('from').value==='auto'?'en':$('from').value;const r=await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(q)}&langpair=${f}|${$('to').value}`);const d=await r.json();$('out').textContent=d.responseData?.translatedText||'No output';$('st').textContent='Done.'};
-    $('copy').onclick=()=>navigator.clipboard?.writeText($('out').textContent);
+    const $ = id => document.getElementById(id);
+
+    function updateSwapState() {
+      const isAuto = $('from').value === 'auto';
+      $('swap').disabled = isAuto;
+      $('swap').style.opacity = isAuto ? '0.45' : '1';
+      $('swap').style.cursor = isAuto ? 'not-allowed' : 'pointer';
+    }
+
+    $('src').addEventListener('input', () => {
+      $('charCount').textContent = $('src').value.length;
+    });
+
+    $('from').addEventListener('change', updateSwapState);
+    updateSwapState();
+
+    $('swap').addEventListener('click', () => {
+      if ($('from').value === 'auto') return;
+      const temp = $('from').value;
+      $('from').value = $('to').value;
+      $('to').value = temp;
+    });
+
+    $('clearBtn').addEventListener('click', () => {
+      $('src').value = '';
+      $('charCount').textContent = '0';
+      $('out').textContent = 'Translation appears here.';
+      $('st').textContent = '';
+    });
+
+    $('go').addEventListener('click', async () => {
+      const q = $('src').value.trim();
+      if (!q) {
+        $('st').textContent = 'Please enter some text first.';
+        return;
+      }
+
+      const sourceLang = $('from').value === 'auto' ? 'en' : $('from').value;
+      const targetLang = $('to').value;
+
+      if (sourceLang === targetLang) {
+        $('out').textContent = q;
+        $('st').textContent = 'Source and target languages are the same.';
+        return;
+      }
+
+      $('go').disabled = true;
+      $('st').textContent = 'Translating…';
+
+      try {
+        const res = await fetch(
+          `https://api.mymemory.translated.net/get?q=${encodeURIComponent(q)}&langpair=${sourceLang}|${targetLang}`
+        );
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        const translated = data.responseData && data.responseData.translatedText;
+        $('out').textContent = translated || 'No translation returned. Please try again.';
+        $('st').textContent = 'Done.';
+      } catch (err) {
+        $('out').textContent = 'Could not complete translation right now.';
+        $('st').textContent = 'Network or API error. Please try again in a moment.';
+      } finally {
+        $('go').disabled = false;
+      }
+    });
+
+    $('copy').addEventListener('click', async () => {
+      const text = $('out').textContent.trim();
+      if (!text || text === 'Translation appears here.') return;
+      try {
+        await navigator.clipboard.writeText(text);
+        $('st').textContent = 'Copied to clipboard.';
+      } catch (err) {
+        $('st').textContent = 'Could not copy automatically. Please select and copy manually.';
+      }
+    });
   </script>
 </body>
 </html>
