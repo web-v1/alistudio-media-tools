@@ -6,13 +6,14 @@
   <meta name="theme-color" content="#f7f3ec" />
   <title>Smart Calculator | Ali Codes</title>
 
-  <meta name="description" content="Free online calculator supporting brackets, decimals, percentages, and keyboard input. Fast, private, and mobile-friendly." />
+  <meta name="description" content="Free online calculator supporting brackets, decimals, modulo, and keyboard input. Fast, private, and mobile-friendly." />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <link rel="canonical" href="https://smart-media-tools-beryl.vercel.app/calculator.html" />
-  <meta property="og:title" content="Smart Calculator — Smart Tools Studio" />
-  <meta property="og:description" content="Fast online calculator with brackets, decimals, and safe expression parsing." />
+  <meta property="og:title" content="Smart Calculator | Ali Codes" />
+  <meta property="og:description" content="Fast online calculator with brackets, decimals, keyboard shortcuts, and safe expression parsing." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://smart-media-tools-beryl.vercel.app/calculator.html" />
+  <meta property="og:site_name" content="Ali Codes" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5529200818775661" crossorigin="anonymous"></script>
   <script type="application/ld+json">
   {
@@ -22,6 +23,7 @@
         "@type": "WebApplication",
         "name": "Smart Calculator — Smart Tools Studio",
         "url": "https://smart-media-tools-beryl.vercel.app/calculator.html",
+        "description": "Free online calculator supporting parentheses, decimals, modulo, and keyboard shortcuts without eval.",
         "applicationCategory": "UtilityApplication",
         "operatingSystem": "Any",
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
@@ -34,7 +36,7 @@
             "name": "Does this calculator support brackets and decimals?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes, you can use parentheses for order of operations along with decimal numbers and basic operators."
+              "text": "Yes. You can use parentheses for order of operations along with decimal numbers, negative signs, and basic arithmetic operators."
             }
           },
           {
@@ -42,7 +44,15 @@
             "name": "Is it safe to type expressions directly?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes, the calculator uses a custom mathematical parser directly in your browser without using eval."
+              "text": "Yes. Expressions are tokenized and evaluated by a custom mathematical parser in your browser without using eval."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I use my keyboard with the calculator?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Type numbers, +, -, *, /, %, and parentheses directly, press Enter or = to calculate, and use Backspace or Escape as needed."
             }
           }
         ]
@@ -70,28 +80,48 @@
     </div>
 
     <section class="card calc-wrap">
-      <div class="ctitle"><div class="ico">➗</div><div><h1>Smart Calculator</h1><p class="muted">Safe parser with brackets &amp; decimals</p></div></div>
-      <input id="calcDisplay" class="field display" value="0" inputmode="decimal" />
-      <div class="keys" id="calcKeys">
-        <button class="key op" data-v="AC">AC</button><button class="key op" data-v="(">(</button><button class="key op" data-v=")">)</button><button class="key op" data-v="÷">÷</button>
-        <button class="key" data-v="7">7</button><button class="key" data-v="8">8</button><button class="key" data-v="9">9</button><button class="key op" data-v="×">×</button>
-        <button class="key" data-v="4">4</button><button class="key" data-v="5">5</button><button class="key" data-v="6">6</button><button class="key op" data-v="-">−</button>
-        <button class="key" data-v="1">1</button><button class="key" data-v="2">2</button><button class="key" data-v="3">3</button><button class="key op" data-v="+">+</button>
-        <button class="key" data-v="0">0</button><button class="key" data-v=".">.</button><button class="key op" data-v="⌫">⌫</button><button class="key eq" data-v="=">=</button>
+      <div class="ctitle">
+        <div class="ico">➗</div>
+        <div>
+          <h1>Smart Calculator</h1>
+          <p class="muted">Safe browser parser with brackets, decimals &amp; keyboard support</p>
+        </div>
       </div>
-      <div class="status" id="calcStatus"></div>
+      <label for="calcDisplay" class="muted" style="display:block;font-size:13px;margin-bottom:6px;">Expression</label>
+      <input id="calcDisplay" class="field display" value="0" inputmode="decimal" aria-label="Calculator expression display" />
+      <div class="keys" id="calcKeys">
+        <button class="key op" type="button" data-v="AC">AC</button><button class="key op" type="button" data-v="(">(</button><button class="key op" type="button" data-v=")">)</button><button class="key op" type="button" data-v="÷">÷</button>
+        <button class="key" type="button" data-v="7">7</button><button class="key" type="button" data-v="8">8</button><button class="key" type="button" data-v="9">9</button><button class="key op" type="button" data-v="×">×</button>
+        <button class="key" type="button" data-v="4">4</button><button class="key" type="button" data-v="5">5</button><button class="key" type="button" data-v="6">6</button><button class="key op" type="button" data-v="-">−</button>
+        <button class="key" type="button" data-v="1">1</button><button class="key" type="button" data-v="2">2</button><button class="key" type="button" data-v="3">3</button><button class="key op" type="button" data-v="+">+</button>
+        <button class="key" type="button" data-v="0">0</button><button class="key" type="button" data-v=".">.</button><button class="key op" type="button" data-v="⌫" aria-label="Backspace">⌫</button><button class="key eq" type="button" data-v="=">=</button>
+      </div>
+      <div class="status" id="calcStatus" aria-live="polite"></div>
     </section>
 
     <section class="card seo-guide">
       <h2>Online Calculator Guide &amp; FAQ</h2>
-      <p class="muted">Quickly solve arithmetic with brackets, decimals, and modulo operations on mobile or desktop.</p>
+      <p class="muted">Quickly solve arithmetic with parentheses, decimals, and remainder (modulo) operations directly in your browser without installing any app.</p>
+
+      <h3>How to Calculate Expressions</h3>
+      <ol class="muted" style="padding-left:20px;line-height:1.7;">
+        <li>Tap the keypad buttons or type directly into the display field.</li>
+        <li>Group nested operations with <strong>(</strong> and <strong>)</strong> to follow your intended order of operations.</li>
+        <li>Press <strong>=</strong> or <strong>Enter</strong> to compute the result, or <strong>AC</strong> to reset to 0.</li>
+      </ol>
+
+      <h3>Frequently Asked Questions</h3>
       <details class="faq" open>
         <summary>Does this calculator support brackets and decimals?</summary>
-        <p class="muted">Yes, you can use parentheses for order of operations along with decimal numbers and basic operators.</p>
+        <p class="muted">Yes. You can use parentheses for order of operations along with decimal numbers, negative signs, and basic arithmetic operators.</p>
       </details>
       <details class="faq">
         <summary>Is it safe to type expressions directly?</summary>
-        <p class="muted">Yes, the calculator uses a custom mathematical parser directly in your browser without using eval.</p>
+        <p class="muted">Yes. Expressions are tokenized and evaluated by a custom mathematical parser in your browser without using eval.</p>
+      </details>
+      <details class="faq">
+        <summary>Can I use my keyboard with the calculator?</summary>
+        <p class="muted">Yes. Type numbers, +, -, *, /, %, and parentheses directly, press Enter or = to calculate, and use Backspace or Escape as needed.</p>
       </details>
     </section>
     <div class="ad-native" id="adNativeSlot"></div>
@@ -101,9 +131,96 @@
   <script src="./assets/studio.js"></script>
   <script>
     document.getElementById("yr").textContent = new Date().getFullYear();
-    function calc(expr){const s=expr.replace(/[×]/g,'*').replace(/[÷]/g,'/').replace(/[−]/g,'-').replace(/\s+/g,'');const t=s.match(/\d+(?:\.\d+)?|[()+\-*/%]/g)||[];if(t.join('')!==s||!t.length)throw Error('Invalid');let i=0;function atom(){if(t[i]==='-'){i++;return-atom()}if(t[i]==='+'){i++;return atom()}if(t[i]==='('){i++;const v=add();if(t[i++]!==')')throw Error('Bracket');return v}return Number(t[i++])}function mul(){let v=atom();while(['*','/','%'].includes(t[i])){const op=t[i++],r=atom();v=op==='*'?v*r:op==='/'?v/r:v%r}return v}function add(){let v=mul();while(t[i]==='+'||t[i]==='-'){const op=t[i++],r=mul();v=op==='+'?v+r:v-r}return v}return Number(add().toPrecision(12))}
-    const d=document.getElementById('calcDisplay'),st=document.getElementById('calcStatus');
-    document.getElementById('calcKeys').onclick=e=>{const b=e.target.closest('button[data-v]');if(!b)return;const v=b.dataset.v;st.textContent='';if(v==='AC')d.value='0';else if(v==='⌫')d.value=d.value.length>1?d.value.slice(0,-1):'0';else if(v==='='){try{d.value=calc(d.value)}catch(er){st.textContent=er.message}}else d.value=d.value==='0'&&/[0-9.]/.test(v)?v:d.value+v};
+
+    function calc(expr) {
+      const s = expr
+        .replace(/[×*]/g, "*")
+        .replace(/[÷/]/g, "/")
+        .replace(/[−–—-]/g, "-")
+        .replace(/\s+/g, "");
+      const t = s.match(/\d+(?:\.\d+)?|[()+\-*/%]/g) || [];
+      if (t.join("") !== s || !t.length) throw new Error("Invalid expression");
+
+      let i = 0;
+      function atom() {
+        if (t[i] === "-") { i++; return -atom(); }
+        if (t[i] === "+") { i++; return atom(); }
+        if (t[i] === "(") {
+          i++;
+          const v = add();
+          if (t[i++] !== ")") throw new Error("Mismatched bracket");
+          return v;
+        }
+        const tok = t[i++];
+        if (tok === undefined || !/^\d+(?:\.\d+)?$/.test(tok)) throw new Error("Invalid token");
+        return Number(tok);
+      }
+      function mul() {
+        let v = atom();
+        while (i < t.length && (t[i] === "*" || t[i] === "/" || t[i] === "%")) {
+          const op = t[i++], r = atom();
+          if (op === "*") v *= r;
+          else if (op === "/") {
+            if (r === 0) throw new Error("Division by zero");
+            v /= r;
+          } else {
+            if (r === 0) throw new Error("Modulo by zero");
+            v %= r;
+          }
+        }
+        return v;
+      }
+      function add() {
+        let v = mul();
+        while (i < t.length && (t[i] === "+" || t[i] === "-")) {
+          const op = t[i++], r = mul();
+          v = op === "+" ? v + r : v - r;
+        }
+        return v;
+      }
+      const result = add();
+      if (i !== t.length || !Number.isFinite(result)) throw new Error("Invalid expression");
+      return Number(result.toPrecision(12));
+    }
+
+    const d = document.getElementById("calcDisplay");
+    const st = document.getElementById("calcStatus");
+
+    function evaluateNow() {
+      st.textContent = "";
+      try {
+        d.value = String(calc(d.value));
+      } catch (er) {
+        st.textContent = er.message || "Invalid expression";
+      }
+    }
+
+    document.getElementById("calcKeys").addEventListener("click", (e) => {
+      const b = e.target.closest("button[data-v]");
+      if (!b) return;
+      const v = b.dataset.v;
+      st.textContent = "";
+      if (v === "AC") {
+        d.value = "0";
+      } else if (v === "⌫") {
+        d.value = d.value.length > 1 ? d.value.slice(0, -1) : "0";
+      } else if (v === "=") {
+        evaluateNow();
+      } else {
+        d.value = (d.value === "0" && /[0-9.(]/.test(v)) ? v : d.value + v;
+      }
+    });
+
+    d.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === "=") {
+        e.preventDefault();
+        evaluateNow();
+      } else if (e.key === "Escape") {
+        e.preventDefault();
+        d.value = "0";
+        st.textContent = "";
+      }
+    });
   </script>
 </body>
 </html>
