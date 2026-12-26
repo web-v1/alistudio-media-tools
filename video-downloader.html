@@ -6,13 +6,14 @@
   <meta name="theme-color" content="#f7f3ec" />
   <title>Video Downloader — YT &amp; FB | Ali Codes</title>
 
-  <meta name="description" content="Download YouTube videos, Shorts, and Facebook Reels/videos quickly with Smart Tools Studio." />
+  <meta name="description" content="Download YouTube videos, Shorts, and Facebook Reels/videos quickly with Smart Tools Studio. Free browser-based MP4 and audio link extractor." />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <link rel="canonical" href="https://smart-media-tools-beryl.vercel.app/video-downloader.html" />
-  <meta property="og:title" content="Video Downloader — Smart Tools Studio" />
+  <meta property="og:title" content="Video Downloader — YT &amp; FB | Ali Codes" />
   <meta property="og:description" content="Extract MP4 video and audio streams from public YouTube videos, Shorts, and Facebook Reels." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://smart-media-tools-beryl.vercel.app/video-downloader.html" />
+  <meta property="og:site_name" content="Ali Codes" />
 
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5529200818775661" crossorigin="anonymous"></script>
 
@@ -24,6 +25,7 @@
         "@type": "WebApplication",
         "name": "Video Downloader — Smart Tools Studio",
         "url": "https://smart-media-tools-beryl.vercel.app/video-downloader.html",
+        "description": "Online media extractor for public YouTube videos, Shorts, and Facebook Reels with MP4 video and audio stream links.",
         "applicationCategory": "MultimediaApplication",
         "operatingSystem": "Any",
         "offers": {
@@ -80,9 +82,15 @@
     <div class="wrap nav">
       <a class="brand" href="./index.html"><span class="brandmark">AC</span><span>Ali Codes<small>SMART TOOLS STUDIO</small></span></a>
       <nav class="navlinks" id="navlinks">
-        <a href="./index.html">Home</a><a href="./video-downloader.html">Downloader</a><a href="./chess.html">Chess</a><a href="./tictactoe.html">Tic-Tac-Toe</a><a href="./translator.html">Translator</a><a href="./text-styler.html">Text Styler</a><a href="./calculator.html">Calculator</a>
+        <a href="./index.html">Home</a>
+        <a href="./video-downloader.html">Downloader</a>
+        <a href="./chess.html">Chess</a>
+        <a href="./tictactoe.html">Tic-Tac-Toe</a>
+        <a href="./translator.html">Translator</a>
+        <a href="./text-styler.html">Text Styler</a>
+        <a href="./calculator.html">Calculator</a>
       </nav>
-      <button class="menu" id="menuBtn" aria-label="Open menu">☰</button>
+      <button class="menu" id="menuBtn" type="button" aria-label="Open menu">☰</button>
     </div>
   </header>
 
@@ -93,12 +101,22 @@
     </div>
 
     <section class="card">
-      <div class="ctitle"><div class="ico">🎬</div><div><h1>YouTube &amp; Facebook Video Downloader</h1><p class="muted">Paste any public video, Shorts, or Reel link</p></div></div>
-      <div class="row">
-        <input id="urlInput" class="field" type="url" placeholder="https://youtu.be/... or https://www.facebook.com/share/v/..." />
-        <button id="extractBtn" class="btn primary" type="button">Extract →</button>
+      <div class="ctitle">
+        <div class="ico">🎬</div>
+        <div>
+          <h1>YouTube &amp; Facebook Video Downloader</h1>
+          <p class="muted">Paste any public video, Shorts, or Reel link</p>
+        </div>
       </div>
-      <div id="status" class="status">Ready.</div>
+
+      <label for="urlInput" class="muted" style="display:block;font-size:13px;margin-bottom:6px;">Video URL</label>
+      <div class="row">
+        <input id="urlInput" class="field" type="url" placeholder="https://youtu.be/... or https://www.facebook.com/share/v/..." autocomplete="off" />
+        <button id="extractBtn" class="btn primary" type="button">Extract →</button>
+        <button id="clearBtn" class="small" type="button">Clear</button>
+      </div>
+
+      <div id="status" class="status" aria-live="polite">Ready.</div>
       <div id="result" class="output" style="display:none"></div>
     </section>
 
@@ -108,12 +126,22 @@
         Smart Tools Studio helps you fetch available video and audio streams from public YouTube videos,
         Shorts, and Facebook Reels without installing heavy desktop software.
       </p>
+
       <h3>Steps to Extract a Link</h3>
-      <ol class="muted">
+      <ol class="muted" style="padding-left:20px;line-height:1.7;">
         <li>Copy the public link from YouTube or Facebook.</li>
-        <li>Paste it into the extractor input and tap <strong>Extract</strong>.</li>
+        <li>Paste it into the extractor input and tap <strong>Extract →</strong>.</li>
         <li>Select the video or audio option shown in the result card.</li>
       </ol>
+
+      <h3>Common Reasons Extraction Fails</h3>
+      <ul class="muted" style="padding-left:20px;line-height:1.7;">
+        <li><strong>Quota or rate limits:</strong> Free extraction APIs enforce monthly and hourly limits; retry later if throttled.</li>
+        <li><strong>Private or restricted media:</strong> Members-only, deleted, or expired-cookie posts cannot be resolved.</li>
+        <li><strong>Invalid URL format:</strong> Make sure the link starts with <code>https://</code> and points to a public video or Reel.</li>
+      </ul>
+
+      <h3>Frequently Asked Questions</h3>
       <details class="faq" open>
         <summary>How do I download YouTube Shorts and Facebook Reels?</summary>
         <p class="muted">Paste the public YouTube Shorts or Facebook Reels URL into the box above, click Extract, and choose the available MP4 video or audio link.</p>
@@ -147,25 +175,129 @@
   <script src="./assets/studio.js"></script>
   <script>
     document.getElementById("yr").textContent = new Date().getFullYear();
+
     const API_URL = "https://khanali.pythonanywhere.com/api/extract";
-    const urlInput = document.getElementById("urlInput"), extractBtn = document.getElementById("extractBtn"), statusEl = document.getElementById("status"), resultEl = document.getElementById("result");
-    extractBtn.addEventListener("click", async () => {
-      const url = urlInput.value.trim();
-      if (!url) { statusEl.className = "status err"; statusEl.textContent = "Please enter a valid video URL."; return; }
-      statusEl.className = "status"; statusEl.textContent = "Extracting..."; resultEl.style.display = "none";
+    const SPONSOR_URL = "https://araplhn.org/4/3f49bde02a765adc852a55b669fb7992";
+
+    const urlInput = document.getElementById("urlInput");
+    const extractBtn = document.getElementById("extractBtn");
+    const clearBtn = document.getElementById("clearBtn");
+    const statusEl = document.getElementById("status");
+    const resultEl = document.getElementById("result");
+
+    function safeHttpUrl(raw) {
+      if (typeof raw !== "string") return "";
+      const trimmed = raw.trim();
+      if (!trimmed) return "";
       try {
-        const res = await fetch(API_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ url }) });
-        const data = await res.json();
-        if (!res.ok || data.error) throw new Error(data.error || `HTTP ${res.status}`);
-        statusEl.className = "status ok"; statusEl.textContent = data.title || "Video ready";
-        const links = [];
-        if (data.full_video_url) links.push(`<a class="btn primary" href="${data.full_video_url}" target="_blank" rel="noopener">Download Video</a>`);
-        if (data.audio_url) links.push(`<a class="btn secondary" href="${data.audio_url}" target="_blank" rel="noopener">Download Audio</a>`);
-        links.push(`<a class="btn offer" data-smartlink href="https://araplhn.org/4/3f49bde02a765adc852a55b669fb7992" target="_blank" rel="noopener">Sponsor Link</a>`);
-        resultEl.innerHTML = `${data.thumbnail ? `<img src="${data.thumbnail}" alt="Thumbnail" style="max-width:340px;border-radius:14px;display:block;margin-bottom:12px" />` : ""}<div class="controls">${links.join("")}</div>`;
+        const parsed = new URL(trimmed);
+        return (parsed.protocol === "https:" || parsed.protocol === "http:") ? parsed.href : "";
+      } catch (_) {
+        return "";
+      }
+    }
+
+    function createActionLink(label, href, className, isSponsor = false) {
+      const a = document.createElement("a");
+      a.className = className;
+      a.href = href;
+      a.target = "_blank";
+      a.rel = isSponsor ? "noopener noreferrer nofollow sponsored" : "noopener noreferrer nofollow";
+      if (isSponsor) a.dataset.smartlink = "1";
+      a.textContent = label;
+      return a;
+    }
+
+    clearBtn.addEventListener("click", () => {
+      urlInput.value = "";
+      statusEl.className = "status";
+      statusEl.textContent = "Ready.";
+      resultEl.innerHTML = "";
+      resultEl.style.display = "none";
+    });
+
+    urlInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        extractBtn.click();
+      }
+    });
+
+    extractBtn.addEventListener("click", async () => {
+      const rawUrl = urlInput.value.trim();
+      const url = safeHttpUrl(rawUrl);
+      if (!url) {
+        statusEl.className = "status err";
+        statusEl.textContent = "Please enter a valid http/https video URL.";
+        return;
+      }
+
+      extractBtn.disabled = true;
+      statusEl.className = "status";
+      statusEl.textContent = "Extracting...";
+      resultEl.style.display = "none";
+      resultEl.innerHTML = "";
+
+      try {
+        const res = await fetch(API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ url })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || data.error) {
+          const reason = data.reason ? ` (${data.reason})` : "";
+          throw new Error((data.error || `HTTP ${res.status}`) + reason);
+        }
+
+        statusEl.className = "status ok";
+        statusEl.textContent = data.title || "Video ready";
+
+        const thumbHref = safeHttpUrl(data.thumbnail || "");
+        if (thumbHref) {
+          const img = document.createElement("img");
+          img.src = thumbHref;
+          img.alt = "Video thumbnail";
+          img.style.cssText = "max-width:340px;border-radius:14px;display:block;margin-bottom:12px";
+          resultEl.appendChild(img);
+        }
+
+        const controls = document.createElement("div");
+        controls.className = "controls";
+
+        const videoHref = safeHttpUrl(data.full_video_url || "");
+        const audioHref = safeHttpUrl(data.audio_url || "");
+
+        if (videoHref) controls.appendChild(createActionLink("Download Video", videoHref, "btn primary"));
+        if (audioHref) controls.appendChild(createActionLink("Download Audio", audioHref, "btn secondary"));
+
+        const copyTarget = videoHref || audioHref;
+        if (copyTarget) {
+          const copyBtn = document.createElement("button");
+          copyBtn.type = "button";
+          copyBtn.className = "small";
+          copyBtn.textContent = "Copy Link";
+          copyBtn.addEventListener("click", async () => {
+            try {
+              await navigator.clipboard.writeText(copyTarget);
+              statusEl.className = "status ok";
+              statusEl.textContent = "Direct link copied to clipboard.";
+            } catch (_) {
+              statusEl.className = "status err";
+              statusEl.textContent = "Could not copy link automatically.";
+            }
+          });
+          controls.appendChild(copyBtn);
+        }
+
+        controls.appendChild(createActionLink("Sponsor Link", SPONSOR_URL, "btn offer", true));
+        resultEl.appendChild(controls);
         resultEl.style.display = "block";
       } catch (err) {
-        statusEl.className = "status err"; statusEl.textContent = "Error: " + err.message;
+        statusEl.className = "status err";
+        statusEl.textContent = "Error: " + (err && err.message ? err.message : "Extraction failed.");
+      } finally {
+        extractBtn.disabled = false;
       }
     });
   </script>
